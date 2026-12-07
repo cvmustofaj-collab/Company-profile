@@ -107,7 +107,7 @@
                     <a href="#keunggulan" class="hover:text-amber-400 transition">Keunggulan</a>
                     <a href="#mitra" class="hover:text-amber-400 transition">Mitra Industri</a>
                     <a href="#media-upload" class="admin-only hidden hover:text-amber-400 transition">Upload Media</a>
-                    <a href="#google-integration" class="admin-only hidden hover:text-amber-400 transition">Apps Script & G-Suite</a>
+                    <a href="#github-integration" class="admin-only hidden hover:text-amber-400 transition">GitHub Publish</a>
                     <a href="#kontak" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold transition shadow-md">
                         Hubungi Kami
                     </a>
@@ -140,6 +140,7 @@
             <a href="#keunggulan" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-navy-700">Keunggulan Kompetitif</a>
             <a href="#mitra" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-navy-700">Mitra Industri</a>
             <a href="#media-upload" onclick="toggleMobileMenu()" class="admin-only hidden py-2 px-3 rounded-lg text-slate-200 hover:bg-navy-700">Upload Foto, Gambar & Logo</a>
+            <a href="#github-integration" onclick="toggleMobileMenu()" class="admin-only hidden py-2 px-3 rounded-lg text-slate-200 hover:bg-navy-700">Publish Permanen ke GitHub</a>
             <a href="#google-integration" onclick="toggleMobileMenu()" class="admin-only hidden py-2 px-3 rounded-lg text-slate-200 hover:bg-navy-700">Integrasi Apps Script, G-Slides & G-Drive</a>
             <button type="button" data-open-portal="true" onclick="toggleMobileMenu(); window.openPortalModal && window.openPortalModal();" id="mobilePortalBtn" style="display:none;" class="hidden w-full text-left py-2 px-3 rounded-lg text-amber-300 hover:bg-navy-700 font-semibold items-center gap-2">
                 <i data-lucide="shield" class="w-4 h-4"></i>
@@ -150,16 +151,17 @@
     </header>
 
     <!-- ADMIN ACTIVE BANNER -->
-    <div id="adminStatusBanner" class="admin-only hidden bg-amber-500 text-navy-950 px-4 py-2 text-xs sm:text-sm font-bold border-b border-amber-600">
+    <div id="adminStatusBanner" class="admin-only hidden bg-amber-500 text-navy-950 px-4 py-2.5 text-xs sm:text-sm font-bold border-b border-amber-600">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-                <i data-lucide="lock-open" class="w-4 h-4"></i>
-                <span>MODE ADMIN AKTIF — Anda dapat mengunggah foto/logo, mengedit konten profil, dan menyinkronkan ke Google Drive / Slides.</span>
+                <i data-lucide="lock-open" class="w-4 h-4 shrink-0"></i>
+                <span id="adminBannerMessage">MODE ADMIN AKTIF — Setelah upload foto/logo, klik <u>Publish ke GitHub</u> atau <u>Unduh HTML</u> agar gambar tersimpan permanen setelah refresh!</span>
             </div>
-            <div class="flex items-center gap-2">
-                <a href="#admin-editor" class="px-3 py-1 rounded-lg bg-navy-900 text-white hover:bg-navy-800 transition text-xs">Edit Konten</a>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <a href="#github-integration" class="px-3 py-1 rounded-lg bg-emerald-800 text-white hover:bg-emerald-700 transition text-xs">Publish ke GitHub</a>
+                <button type="button" onclick="exportStandaloneHtml()" class="px-3 py-1 rounded-lg bg-navy-900 text-white hover:bg-navy-800 transition text-xs cursor-pointer">Unduh HTML</button>
                 <a href="#media-upload" class="px-3 py-1 rounded-lg bg-navy-900 text-white hover:bg-navy-800 transition text-xs">Upload Media</a>
-                <button type="button" onclick="switchToVisitorMode()" class="px-3 py-1 rounded-lg bg-white/90 hover:bg-white text-navy-950 transition text-xs">Keluar Admin</button>
+                <button type="button" onclick="switchToVisitorMode()" class="px-3 py-1 rounded-lg bg-white/90 hover:bg-white text-navy-950 transition text-xs cursor-pointer">Keluar Admin</button>
             </div>
         </div>
     </div>
@@ -580,13 +582,21 @@
                 <div>
                     <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Manajemen Aset Visual & Cloud (Admin)</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Upload Foto, Link Google Drive & Simpan Permanen</h2>
-                    <p class="text-sm text-slate-600 mt-1">Agar gambar dan logo <strong>tetap tampil saat dibagikan ke pengunjung lain</strong> (termasuk di Google Sites), gunakan <strong>Link Google Drive (Publik / Siapa saja yang memiliki link)</strong> atau klik <strong>Unduh HTML Siap Share</strong>.</p>
+                    <p class="text-sm text-slate-600 mt-1">Agar gambar dan logo <strong>tidak hilang setelah halaman di-refresh</strong> maupun saat dibuka pengunjung lain di GitHub Pages, klik <strong>Publish HTML ke GitHub</strong> atau <strong>Unduh HTML Siap Share</strong> setelah mengunggah foto.</p>
                 </div>
-                <button type="button" onclick="exportStandaloneHtml()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 shrink-0 transition cursor-pointer">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    Unduh HTML Siap Share (Gambar Permanen)
-                </button>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button type="button" onclick="publishToGithubRepo()" class="px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-300 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        Simpan Permanen ke GitHub
+                    </button>
+                    <button type="button" onclick="exportStandaloneHtml()" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Unduh HTML Siap Share
+                    </button>
+                </div>
             </div>
+
+            <div id="storageStatusAlert" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-semibold text-navy-900"></div>
 
             <!-- Form Input Link Google Drive Langsung -->
             <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 border border-amber-300/80 space-y-4">
@@ -742,7 +752,7 @@
                 <div>
                     <span class="text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-wider">Hosting & Sinkronisasi Repositori (Admin)</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Hubungkan ke GitHub & GitHub Pages</h2>
-                    <p class="text-sm text-slate-300 mt-1">Simpan konfigurasi repositori GitHub Anda dan terbitkan pembaruan HTML langsung ke cabang repositori via GitHub Contents API.</p>
+                    <p class="text-sm text-slate-300 mt-1">Simpan konfigurasi repositori GitHub Anda dan terbitkan pembaruan HTML (lengkap dengan semua foto) langsung ke file <code class="text-amber-300">index.html</code> repositori.</p>
                 </div>
                 <a id="openGithubRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-amber-300 border border-slate-700 font-semibold text-xs sm:text-sm transition hidden">
                     Buka Repositori GitHub
@@ -752,11 +762,11 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                 <div class="space-y-1.5">
                     <label class="block font-bold text-amber-300">GitHub Owner / Username</label>
-                    <input id="githubOwnerInput" type="text" placeholder="contoh: mustofajayateknik" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
+                    <input id="githubOwnerInput" type="text" placeholder="cvmustofaj-collab" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
                 </div>
                 <div class="space-y-1.5">
                     <label class="block font-bold text-amber-300">Nama Repositori</label>
-                    <input id="githubRepoInput" type="text" placeholder="contoh: profil-mjt" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
+                    <input id="githubRepoInput" type="text" placeholder="Company-profile" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
                 </div>
                 <div class="space-y-1.5">
                     <label class="block font-bold text-amber-300">Branch & Path File</label>
@@ -782,7 +792,7 @@
                     Cek Koneksi Repo
                 </button>
             </div>
-            <p class="text-[11px] text-slate-400">Catatan: Gunakan Fine-grained atau Classic PAT dengan izin <em>Contents: Read & Write</em> pada repositori target. Konfigurasi non-rahasia tersimpan di browser/HTML ekspor.</p>
+            <p class="text-[11px] text-slate-400">Catatan: Gunakan Fine-grained atau Classic PAT dengan izin <em>Contents: Read & Write</em> pada repositori target. Pastikan nama path file persis <code>index.html</code> tanpa spasi.</p>
             <div id="githubSyncStatus" class="text-xs font-semibold text-slate-300"></div>
         </div>
     </section>
@@ -1108,6 +1118,17 @@
             let logoTapCount = 0;
             let logoTapTimer = null;
 
+            function notifyUnsavedChanges(message) {
+                const bannerMsg = document.getElementById("adminBannerMessage");
+                const storageAlert = document.getElementById("storageStatusAlert");
+                const text = message || "Foto baru telah diterapkan! Klik 'Publish ke GitHub' atau 'Unduh HTML' agar perubahan tersimpan permanen setelah refresh.";
+                if (bannerMsg) bannerMsg.textContent = text;
+                if (storageAlert) {
+                    storageAlert.textContent = text;
+                    storageAlert.classList.remove("hidden");
+                }
+            }
+
             // Membaca status autentikasi admin dari URL/sessionStorage
             function loadAdminAuthState() {
                 try {
@@ -1236,24 +1257,30 @@
                 } catch (e) {
                     saved = {};
                 }
-                return Object.assign({}, EMBEDDED_DEFAULT_ASSETS.slideImages || {}, memorySlideImages, saved);
+                return Object.assign({}, EMBEDDED_DEFAULT_ASSETS.slideImages || {}, saved, memorySlideImages);
             }
 
             function saveSlideImageById(id, dataUrl) {
                 if (!id) return;
                 memorySlideImages[id] = dataUrl;
+                let savedToLocal = true;
                 try {
                     const raw = localStorage.getItem(STORAGE_KEYS.SLIDE_IMAGES);
                     const current = raw ? JSON.parse(raw) || {} : {};
                     current[id] = dataUrl;
                     localStorage.setItem(STORAGE_KEYS.SLIDE_IMAGES, JSON.stringify(current));
                 } catch (e) {
-                    // Tetap tersimpan di memorySlideImages bila kuota penyimpanan penuh
+                    savedToLocal = false;
                 }
                 renderIndexAndSOP();
                 renderServiceImages();
                 updateCalloutSlidePreview(currentSlideIndex);
                 if (slideDeckOpen) updateSlideModal(currentSlideIndex);
+                if (!savedToLocal) {
+                    notifyUnsavedChanges("Kapasitas penyimpanan sementara browser penuh! Segera klik 'Publish ke GitHub' atau 'Unduh HTML' agar semua foto tidak hilang saat refresh.");
+                } else {
+                    notifyUnsavedChanges("Foto berhasil dimuat! Jangan lupa klik 'Publish ke GitHub' atau 'Unduh HTML' agar tersimpan permanen di website.");
+                }
             }
 
             function removeSlideImageById(id) {
@@ -1273,7 +1300,7 @@
                 if (slideDeckOpen) updateSlideModal(currentSlideIndex);
             }
 
-            // Kompresi gambar menggunakan canvas agar ukuran tetap ringan
+            // Kompresi gambar menggunakan canvas agar muat banyak di localStorage & HTML
             function compressImageFile(file, maxWidth, quality) {
                 return new Promise(function (resolve, reject) {
                     if (!file) return reject(new Error("File tidak ditemukan"));
@@ -1281,7 +1308,7 @@
                     reader.onload = function (e) {
                         const img = new Image();
                         img.onload = function () {
-                            const widthLimit = maxWidth || 1080;
+                            const widthLimit = maxWidth || 720;
                             let targetW = img.width;
                             let targetH = img.height;
                             if (targetW > widthLimit) {
@@ -1294,7 +1321,7 @@
                             const ctx = canvas.getContext("2d");
                             ctx.drawImage(img, 0, 0, targetW, targetH);
                             const outType = file.type === "image/png" ? "image/png" : "image/jpeg";
-                            resolve(canvas.toDataURL(outType, quality || 0.82));
+                            resolve(canvas.toDataURL(outType, quality || 0.72));
                         };
                         img.onerror = function () {
                             reject(new Error("Gagal memuat gambar"));
@@ -1358,7 +1385,6 @@
             }
 
             function triggerHeaderLogoUpload() {
-                // Hitung ketukan pada logo untuk membuka akses Portal Admin secara tersembunyi
                 if (!isAdminAuthenticated) {
                     logoTapCount += 1;
                     clearTimeout(logoTapTimer);
@@ -1384,11 +1410,12 @@
                 const file = event && event.target && event.target.files && event.target.files[0];
                 if (!file) return;
                 try {
-                    const dataUrl = await compressImageFile(file, 512, 0.85);
+                    const dataUrl = await compressImageFile(file, 360, 0.78);
                     try {
                         localStorage.setItem(STORAGE_KEYS.LOGO, dataUrl);
                     } catch (e) {}
                     renderLogo(dataUrl);
+                    notifyUnsavedChanges("Logo berhasil diperbarui! Klik 'Publish ke GitHub' atau 'Unduh HTML' agar logo tersimpan permanen.");
                 } catch (err) {}
             }
             window.handleCompanyLogoUpload = handleCompanyLogoUpload;
@@ -1408,11 +1435,12 @@
                 const file = event && event.target && event.target.files && event.target.files[0];
                 if (!file) return;
                 try {
-                    const dataUrl = await compressImageFile(file, 1080, 0.82);
+                    const dataUrl = await compressImageFile(file, 800, 0.75);
                     try {
                         localStorage.setItem(STORAGE_KEYS.HERO_PHOTO, dataUrl);
                     } catch (e) {}
                     renderHeroPhoto(dataUrl);
+                    notifyUnsavedChanges("Foto profil utama berhasil diperbarui! Klik 'Publish ke GitHub' atau 'Unduh HTML' agar permanen.");
                 } catch (err) {}
             }
             window.handleCompanyProfilePhotoUpload = handleCompanyProfilePhotoUpload;
@@ -1433,7 +1461,7 @@
                 if (!file) return;
                 const slide = SLIDES[currentSlideIndex] || SLIDES[0];
                 try {
-                    const dataUrl = await compressImageFile(file, 1080, 0.82);
+                    const dataUrl = await compressImageFile(file, 720, 0.72);
                     saveSlideImageById("slide_" + slide.id, dataUrl);
                 } catch (err) {}
             }
@@ -1493,7 +1521,7 @@
                 if (!files.length) return;
                 for (let i = 0; i < Math.min(files.length, INDEX_ITEMS.length); i++) {
                     try {
-                        const dataUrl = await compressImageFile(files[i], 960, 0.8);
+                        const dataUrl = await compressImageFile(files[i], 640, 0.7);
                         saveSlideImageById("slide_" + INDEX_ITEMS[i].id, dataUrl);
                     } catch (e) {}
                 }
@@ -1515,7 +1543,7 @@
                 const file = event && event.target && event.target.files && event.target.files[0];
                 if (!file) return;
                 try {
-                    const dataUrl = await compressImageFile(file, 960, 0.8);
+                    const dataUrl = await compressImageFile(file, 640, 0.7);
                     saveSlideImageById("slide_" + indexId, dataUrl);
                 } catch (e) {}
             }
@@ -1536,7 +1564,7 @@
                 const file = event && event.target && event.target.files && event.target.files[0];
                 if (!file) return;
                 try {
-                    const dataUrl = await compressImageFile(file, 960, 0.8);
+                    const dataUrl = await compressImageFile(file, 640, 0.7);
                     saveSlideImageById(serviceId, dataUrl);
                 } catch (e) {}
             }
@@ -1668,7 +1696,7 @@
                 const current = getGalleryItems();
                 for (let i = 0; i < files.length; i++) {
                     try {
-                        const dataUrl = await compressImageFile(files[i], 960, 0.8);
+                        const dataUrl = await compressImageFile(files[i], 640, 0.7);
                         current.push(dataUrl);
                     } catch (e) {}
                 }
@@ -1676,6 +1704,7 @@
                     localStorage.setItem(STORAGE_KEYS.GALLERY, JSON.stringify(current));
                 } catch (e) {}
                 renderGallery();
+                notifyUnsavedChanges("Foto galeri ditambahkan! Klik 'Publish ke GitHub' atau 'Unduh HTML' agar tersimpan permanen.");
             }
             window.handleGalleryPhotosUpload = handleGalleryPhotosUpload;
 
@@ -1719,7 +1748,7 @@
                 }
 
                 if (feedback) {
-                    feedback.textContent = "Gambar berhasil dipasang dari tautan (" + directUrl + ").";
+                    feedback.textContent = "Gambar berhasil dipasang! Klik 'Publish ke GitHub' atau 'Unduh HTML' agar permanen di web publik.";
                     feedback.className = "text-xs font-semibold text-emerald-700 block";
                 }
             }
@@ -1876,29 +1905,27 @@
                 const tokenIn = document.getElementById("githubTokenInput");
                 const repoLink = document.getElementById("openGithubRepoLink");
 
-                if (ownerIn && gh.owner) ownerIn.value = gh.owner;
-                if (repoIn && gh.repo) repoIn.value = gh.repo;
+                if (ownerIn) ownerIn.value = gh.owner || "cvmustofaj-collab";
+                if (repoIn) repoIn.value = gh.repo || "Company-profile";
                 if (branchIn) branchIn.value = gh.branch || "main";
                 if (pathIn) pathIn.value = gh.path || "index.html";
                 if (tokenIn && gh.token) tokenIn.value = gh.token;
 
+                const finalOwner = gh.owner || "cvmustofaj-collab";
+                const finalRepo = gh.repo || "Company-profile";
                 if (repoLink) {
-                    if (gh.owner && gh.repo) {
-                        repoLink.href = "https://github.com/" + gh.owner + "/" + gh.repo;
-                        repoLink.classList.remove("hidden");
-                    } else {
-                        repoLink.classList.add("hidden");
-                    }
+                    repoLink.href = "https://github.com/" + finalOwner + "/" + finalRepo;
+                    repoLink.classList.remove("hidden");
                 }
             }
 
             function saveGithubSettings() {
                 if (!requireAdminAccess()) return;
                 const data = {
-                    owner: ((document.getElementById("githubOwnerInput") || {}).value || "").trim(),
-                    repo: ((document.getElementById("githubRepoInput") || {}).value || "").trim(),
+                    owner: (((document.getElementById("githubOwnerInput") || {}).value || "").trim()) || "cvmustofaj-collab",
+                    repo: (((document.getElementById("githubRepoInput") || {}).value || "").trim()) || "Company-profile",
                     branch: (((document.getElementById("githubBranchInput") || {}).value || "").trim()) || "main",
-                    path: (((document.getElementById("githubPathInput") || {}).value || "").trim()) || "index.html",
+                    path: (((document.getElementById("githubPathInput") || {}).value || "").trim().replace(/\s+/g, "")) || "index.html",
                     token: ((document.getElementById("githubTokenInput") || {}).value || "").trim()
                 };
                 try {
@@ -1913,19 +1940,17 @@
             async function testGithubConnection() {
                 if (!requireAdminAccess()) return;
                 const gh = getGithubSettings();
+                const owner = gh.owner || "cvmustofaj-collab";
+                const repo = gh.repo || "Company-profile";
                 const status = document.getElementById("githubSyncStatus");
-                if (!gh.owner || !gh.repo) {
-                    if (status) status.textContent = "Isi GitHub Owner dan Nama Repositori terlebih dahulu.";
-                    return;
-                }
                 if (status) status.textContent = "Memeriksa repositori GitHub...";
                 try {
                     const headers = { "Accept": "application/vnd.github+json" };
                     if (gh.token) headers["Authorization"] = "Bearer " + gh.token;
-                    const res = await fetch("https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" + encodeURIComponent(gh.repo), { headers: headers });
+                    const res = await fetch("https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo), { headers: headers });
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     const info = await res.json();
-                    if (status) status.textContent = "Terhubung ke repositori: " + (info.full_name || (gh.owner + "/" + gh.repo)) + ".";
+                    if (status) status.textContent = "Terhubung ke repositori: " + (info.full_name || (owner + "/" + repo)) + ".";
                 } catch (err) {
                     if (status) status.textContent = "Gagal memeriksa repositori: " + err.message;
                 }
@@ -1947,7 +1972,7 @@
                     gsuite: getGoogleSettings(),
                     github: (function () {
                         const raw = getGithubSettings();
-                        return { owner: raw.owner || "", repo: raw.repo || "", branch: raw.branch || "main", path: raw.path || "index.html" };
+                        return { owner: raw.owner || "cvmustofaj-collab", repo: raw.repo || "Company-profile", branch: raw.branch || "main", path: raw.path || "index.html" };
                     })()
                 };
 
@@ -1956,6 +1981,8 @@
                 if (modal) modal.classList.add("hidden");
                 const slideModal = clone.querySelector("#slideDeckModal");
                 if (slideModal) slideModal.classList.add("hidden");
+                const storageAlert = clone.querySelector("#storageStatusAlert");
+                if (storageAlert) storageAlert.classList.add("hidden");
                 clone.querySelectorAll(".admin-only").forEach(function (el) {
                     el.classList.add("hidden");
                 });
@@ -1976,7 +2003,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement("a");
                     a.href = url;
-                    a.download = "CV-Mustofa-Jaya-Teknik-Siap-Share.html";
+                    a.download = "index.html";
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -1987,17 +2014,25 @@
 
             async function publishToGithubRepo() {
                 if (!requireAdminAccess()) return;
+                saveGithubSettings();
                 const gh = getGithubSettings();
+                const owner = gh.owner || "cvmustofaj-collab";
+                const repo = gh.repo || "Company-profile";
                 const status = document.getElementById("githubSyncStatus");
-                if (!gh.owner || !gh.repo || !gh.token) {
-                    if (status) status.textContent = "Lengkapi GitHub Owner, Nama Repositori, dan Token (PAT) terlebih dahulu.";
+                const section = document.getElementById("github-integration");
+
+                if (!gh.token) {
+                    if (section) section.scrollIntoView({ behavior: "smooth", block: "center" });
+                    if (status) {
+                        status.textContent = "Masukkan Personal Access Token (PAT) GitHub Anda di kolom di atas terlebih dahulu, lalu klik 'Publish HTML ke GitHub' agar semua foto tersimpan permanen.";
+                    }
                     return;
                 }
                 const branch = gh.branch || "main";
                 const filePath = (gh.path || "index.html").replace(/^\/+/, "");
-                const apiUrl = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" + encodeURIComponent(gh.repo) + "/contents/" + filePath.split("/").map(encodeURIComponent).join("/");
+                const apiUrl = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo) + "/contents/" + filePath.split("/").map(encodeURIComponent).join("/");
 
-                if (status) status.textContent = "Menyiapkan dan memublikasikan HTML ke " + branch + ":" + filePath + "...";
+                if (status) status.textContent = "Menyimpan dan memublikasikan semua foto + HTML ke " + owner + "/" + repo + " (" + branch + ":" + filePath + ")...";
                 try {
                     const headers = {
                         "Accept": "application/vnd.github+json",
@@ -2020,7 +2055,7 @@
                     const base64Content = btoa(binary);
 
                     const body = {
-                        message: "Update profil CV. Mustofa Jaya Teknik (" + new Date().toISOString() + ")",
+                        message: "Update profil & aset foto CV. Mustofa Jaya Teknik (" + new Date().toISOString() + ")",
                         content: base64Content,
                         branch: branch
                     };
@@ -2035,7 +2070,9 @@
                         const errJson = await putRes.json().catch(function () { return {}; });
                         throw new Error(errJson.message || ("HTTP " + putRes.status));
                     }
-                    if (status) status.textContent = "Berhasil dipublikasikan ke GitHub (" + gh.owner + "/" + gh.repo + " @ " + branch + ").";
+                    if (status) status.textContent = "BERHASIL! Semua foto & konten sudah tersimpan permanen di GitHub (" + owner + "/" + repo + "). Tunggu ±1 menit lalu refresh halaman.";
+                    const storageAlert = document.getElementById("storageStatusAlert");
+                    if (storageAlert) storageAlert.classList.add("hidden");
                 } catch (err) {
                     if (status) status.textContent = "Gagal memublikasikan ke GitHub: " + err.message;
                 }
