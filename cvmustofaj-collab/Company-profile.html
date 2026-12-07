@@ -760,6 +760,7 @@
             slideImages: [],
             serviceImages: [],
             gallery: [],
+            appsScriptUrl: "",
             github: {
                 owner: "cvmustofaj-collab",
                 repo: "Company-profile",
@@ -1835,18 +1836,29 @@
                         gallery: getGalleryItems()
                     }
                 };
-                const res = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload)
-                });
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                const result = await res.json().catch(function () { return { ok: true }; });
-                if (result && result.ok === false) {
-                    throw new Error(result.error || "Respons Apps Script gagal");
+                const bodyStr = JSON.stringify(payload);
+                try {
+                    const res = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: bodyStr
+                    });
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    const result = await res.json().catch(function () { return { ok: true }; });
+                    if (result && result.ok === false) {
+                        throw new Error(result.error || "Respons Apps Script gagal");
+                    }
+                } catch (corsOrNetErr) {
+                    // Fallback no-cors untuk environment browser/preview yang memblokir respons redirect Apps Script
+                    await fetch(url, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: bodyStr
+                    });
                 }
                 if (statusEl) {
-                    statusEl.textContent = "Berhasil disimpan ke Google Apps Script! Perangkat lain kini bisa memuat gambar terbaru.";
+                    statusEl.textContent = "Terkirim ke Google Apps Script! Pastikan Anda juga menekan 'Unduh HTML' atau 'Publish ke GitHub' agar URL Apps Script tersimpan untuk semua perangkat.";
                     statusEl.className = "text-xs font-semibold text-emerald-700";
                 }
                 return true;
@@ -2033,7 +2045,9 @@
             await hydrateMediaFromStorage();
             renderAllSavedMedia();
 
-            if (memoryAssetStore.appsScriptUrl) {
+            const activeScriptUrl = memoryAssetStore.appsScriptUrl || EMBEDDED_DEFAULT_ASSETS.appsScriptUrl || "";
+            if (activeScriptUrl) {
+                memoryAssetStore.appsScriptUrl = activeScriptUrl;
                 await pullMediaFromAppsScript(true);
             }
 
