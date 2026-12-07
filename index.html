@@ -111,44 +111,45 @@
     <!-- Header & Navigasi -->
     <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-16 sm:min-h-20 py-2 gap-3">
                 <!-- Logo & Identitas (5x klik membuka login Admin secara tersembunyi; saat Admin aktif, klik langsung upload logo) -->
-                <div class="flex items-center gap-3 min-w-0">
+                <div class="flex items-center gap-3 shrink-0">
                     <button type="button" id="brandLogoTrigger" onclick="handleBrandLogoButtonClick()" title="CV. Mustofa Jaya Teknik" class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 overflow-hidden shrink-0 cursor-pointer border border-amber-300/40 group">
                         <img id="brandLogoImg" src="" alt="Logo CV. Mustofa Jaya Teknik" class="hidden w-full h-full object-contain bg-white/95">
                         <i id="brandLogoFallbackIcon" data-lucide="zap" class="w-5 h-5 sm:w-6 sm:h-6 text-slate-950"></i>
                         <span class="admin-only hidden absolute inset-x-0 bottom-0 bg-slate-950/85 text-[9px] font-bold text-amber-300 text-center py-0.5 leading-none">Ganti</span>
                     </button>
-                    <div class="min-w-0">
-                        <span class="block font-display font-extrabold text-sm sm:text-base tracking-tight text-white truncate">CV. MUSTOFA JAYA TEKNIK</span>
-                        <span class="block text-[10px] sm:text-xs font-medium text-amber-400 tracking-wider uppercase truncate">Electrical &amp; Mechanical</span>
+                    <div class="leading-tight">
+                        <span class="block font-display font-extrabold text-sm sm:text-base tracking-tight text-white whitespace-nowrap">CV. MUSTOFA JAYA TEKNIK</span>
+                        <span class="block text-[10px] sm:text-xs font-medium text-amber-400 tracking-wider uppercase whitespace-nowrap">Electrical &amp; Mechanical</span>
                     </div>
                 </div>
 
                 <!-- Navigasi Desktop -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <a href="#tentang" class="hover:text-amber-400 transition-colors">Tentang Kami</a>
-                    <a href="#layanan" class="hover:text-amber-400 transition-colors">Layanan</a>
-                    <a href="#sop" class="hover:text-amber-400 transition-colors">SOP Kerja</a>
-                    <a href="#keunggulan" class="hover:text-amber-400 transition-colors">Keunggulan</a>
-                    <a href="#klien" class="hover:text-amber-400 transition-colors">Mitra Industri</a>
-                    <a href="#kontak" class="hover:text-amber-400 transition-colors">Kontak</a>
+                <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300 shrink-0">
+                    <a href="#tentang" class="hover:text-amber-400 transition-colors whitespace-nowrap">Tentang Kami</a>
+                    <a href="#layanan" class="hover:text-amber-400 transition-colors whitespace-nowrap">Layanan</a>
+                    <a href="#sop" class="hover:text-amber-400 transition-colors whitespace-nowrap">SOP Kerja</a>
+                    <a href="#keunggulan" class="hover:text-amber-400 transition-colors whitespace-nowrap">Keunggulan</a>
+                    <a href="#klien" class="hover:text-amber-400 transition-colors whitespace-nowrap">Mitra Industri</a>
+                    <a href="#kontak" class="hover:text-amber-400 transition-colors whitespace-nowrap">Kontak</a>
                 </nav>
 
                 <!-- Tombol Aksi -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="adminPortalBtn" onclick="openPortalModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <button type="button" id="adminPortalBtn" onclick="openPortalModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
                         <span>Portal Admin</span>
                     </button>
-                    <button type="button" id="adminLogoutBtn" onclick="logoutAdminSession()" class="admin-only hidden px-2.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/40 text-xs font-semibold transition-all cursor-pointer items-center gap-1" title="Keluar dari Mode Admin">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <button type="button" id="adminLogoutBtn" onclick="logoutAdminSession()" class="admin-only hidden px-2.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/40 text-xs font-semibold transition-all cursor-pointer items-center gap-1 whitespace-nowrap" title="Keluar dari Mode Admin">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
                         <span class="hidden sm:inline">Keluar</span>
                     </button>
-                    <button type="button" id="narrationToggleBtn" onclick="toggleProfileNarration()" class="px-3 sm:px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer flex items-center gap-1.5">
-                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    <button type="button" id="narrationToggleBtn" onclick="toggleProfileNarration()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="volume-2" class="w-4 h-4 shrink-0"></i>
                         <span id="narrationBtnLabel">Putar Profil Bersuara</span>
                     </button>
-                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 cursor-pointer" aria-label="Buka Menu">
+                    <button type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 cursor-pointer shrink-0" aria-label="Buka Menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -156,8 +157,7 @@
         </div>
 
         <!-- Menu Mobile -->
-        <div id="mobileNavDrawer" class="hidden lg:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2 text-sm">
-            <a href="#tentang" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tentang Kami</a>
+        <div id="mobileNavDrawer" class="hidden xl:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2 text-sm">
             <a href="#layanan" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Layanan Utama</a>
             <a href="#sop" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tahapan &amp; SOP Kerja</a>
             <a href="#keunggulan" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Keunggulan Kompetitif</a>
