@@ -216,14 +216,211 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button type="button" onclick="startSlideShowFromCard()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-bold cursor-pointer flex items-center gap-1.5">
-                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
-                                    <span>Suara Slide</span>
-                                </button>
-                                <button type="button" onclick="stopSlideShowFromCard()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" aria-label="Hentikan Suara Slide">
-                                    <i data-lucide="x" class="w-4 h-4"></i>
-                                </button>
-                            </div>
+                        <button type="button" onclick="startSlideShowFromCard()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>Suara Slide</span>
+                        </button>
+                        <button type="button" onclick="stopSlideShowFromCard()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" aria-label="Hentikan Suara Slide">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indeks Bagian Profil & Presentasi -->
+    <section id="indeks-profil" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Navigasi Cepat</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Indeks Bagian Profil &amp; Presentasi</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5">Akses langsung setiap topik profil perusahaan atau buka slide bergambar interaktif.</p>
+                </div>
+                <button type="button" onclick="openSlideModal(0, true)" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/15 transition-all cursor-pointer flex items-center gap-2 self-start sm:self-auto">
+                    <i data-lucide="presentation" class="w-4 h-4"></i>
+                    <span>Buka Slide Bergambar</span>
+                </button>
+            </div>
+
+            <div id="indexCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami, Visi & Misi -->
+    <section id="tentang" class="py-14 sm:py-20 bg-white border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">02. Profil Perusahaan</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">Tentang CV. Mustofa Jaya Teknik</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Kami bergerak di bidang jasa perbaikan, rewinding, dan perawatan peralatan kelistrikan serta mekanikal industri. Setiap unit yang masuk diperiksa secara menyeluruh untuk memastikan keandalan operasi jangka panjang.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-slate-950 text-white space-y-2 border border-slate-800">
+                        <div class="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
+                            <i data-lucide="target" class="w-4 h-4"></i>
+                            <span>Visi Perusahaan</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            Menjadi mitra jasa teknik kelistrikan dan mekanikal industri yang unggul, presisi, responsif, dan terpercaya di tingkat regional maupun nasional.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-50 border border-slate-200/90 rounded-3xl p-6 sm:p-8">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center font-bold">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">6 Misi Utama Perusahaan</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">01. Kualitas Material</span>
+                            Menggunakan kawat tembaga, material isolasi, bearing, dan komponen pendukung standar industri.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">02. Presisi Teknis</span>
+                            Menerapkan standar pengerjaan terukur mulai dari pengukuran awal, penggulungan, hingga uji beban/tahanan.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">03. Ketepatan Waktu</span>
+                            Menjaga jadwal pengerjaan agar downtime mesin produksi klien tetap terkendali.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">04. Keselamatan Kerja (K3)</span>
+                            Mengutamakan prosedur keselamatan kerja yang ketat di workshop maupun lokasi proyek.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">05. Transparansi &amp; Dokumentasi</span>
+                            Menyediakan laporan kondisi unit, dokumentasi proses, serta rekomendasi perawatan preventif.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">06. Layanan Responsif</span>
+                            Memberikan konsultasi teknis cepat dan dukungan purna jual yang bertanggung jawab.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Utama Kami -->
+    <section id="layanan" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">03. Ruang Lingkup Pekerjaan</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Layanan Utama Kami</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1.5">Penanganan menyeluruh untuk peralatan rotasi, mesin las, pompa celup, dan transformator industri.</p>
+            </div>
+
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Tahapan & SOP Kerja (13 Tahap) -->
+    <section id="sop" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">04. Standar Operasional Prosedur</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">13 Tahap SOP Pekerjaan Terukur</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl">Alur kerja sistematis dari penerimaan unit hingga pengujian akhir dan penyerahan resmi kepada pelanggan.</p>
+                </div>
+                <button type="button" onclick="openSlideModal(4, true)" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 self-start md:self-auto">
+                    <i data-lucide="eye" class="w-4 h-4 text-amber-400"></i>
+                    <span>Lihat di Slide Presentasi</span>
+                </button>
+            </div>
+
+            <div id="sopStepsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Kompetitif -->
+    <section id="keunggulan" class="py-14 sm:py-20 bg-slate-950 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">05. Mengapa Memilih Kami</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-1">Keunggulan Kompetitif</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-1.5">Didukung peralatan pengujian, proses pemanasan/pengeringan terukur, dan komitmen mutu tinggi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Teknisi Berpengalaman</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Ditangani tenaga teknis terampil di bidang kelistrikan dan mekanikal industri.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Oven &amp; Pengeringan 110°C</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Proses baking/pengeringan isolasi terkontrol untuk meningkatkan ketahanan dielektrik.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Dokumentasi &amp; Pengujian</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Dilengkapi pencatatan teknis, pengecekan tahanan isolasi, dan uji fungsi sebelum serah terima.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Standar K3 &amp; Keamanan</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Mematuhi prosedur keselamatan kerja untuk melindungi personel, unit, dan lingkungan pabrik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mitra Industri -->
+    <section id="klien" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">06. Sektor Klien</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Mitra &amp; Sektor Industri</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1.5">Melayani berbagai sektor industri yang mengandalkan kontinuitas mesin produksi.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Manufaktur &amp; Pabrik</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Industri Logam &amp; Baja</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Makanan &amp; Minuman</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Kertas &amp; Kemasan</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Pengolahan Air &amp; Pompa</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Konstruksi &amp; Proyek</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Permintaan Penawaran -->
+    <section id="kontak" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">07. Hubungi Kami</span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Kontak &amp; Penawaran</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1.5">Konsultasikan kebutuhan rewinding, perbaikan unit, purifikasi, maupun penggantian packing trafo Anda.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/90 space-y-3 text-sm text-slate-700">
+                        <div class="font-display font-bold text-slate-900 text-base">CV. MUSTOFA JAYA TEKNIK</div>
+                        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                            <span>Workshop &amp; Layanan Lapangan — Siap melayani area industri &amp; proyek.</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                            <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <span>Senin – Sabtu: 08.00 – 17.00 WIB (Layanan darurat sesuai jadwal)</span>
                         </div>
                     </div>
                 </div>
