@@ -1,565 +1,2411 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV. Mustofa Jaya Teknik — Spesialis Rewinding, Elektromotor, Generator &amp; Trafo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV. MUSTOFA JAYA TEKNIK - Jasa Rewinding, Elektromotor &amp; Trafo Industri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (typeof tailwind !== "undefined") {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ["Inter", "sans-serif"],
+                            display: ["Plus Jakarta Sans", "sans-serif"]
+                        },
+                        colors: {
+                            navy: {
+                                950: "#060d1a"
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    if (typeof tailwind !== "undefined") {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              display: ["Plus Jakarta Sans", "sans-serif"]
+    <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            padding-bottom: 5.5rem;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .hero-pattern {
+            background-color: #060d1a;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(245, 158, 11, 0.14) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(14, 165, 233, 0.12) 0px, transparent 50%),
+                radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+        }
+        .sop-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .sop-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.1);
+            border-color: #f59e0b;
+        }
+        .slide-enter {
+            animation: slideFadeIn 0.35s ease;
+        }
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
             }
-          }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-      };
-    }
-  </script>
-
-  <style>
-    body {
-      font-family: "Inter", sans-serif;
-    }
-    h1, h2, h3, h4, .font-display {
-      font-family: "Plus Jakarta Sans", sans-serif;
-    }
-  </style>
+        @keyframes barBounce {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background-color: #f59e0b;
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar {
+            animation: barBounce 0.9s infinite ease-in-out;
+        }
+        .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+        .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body class="antialiased selection:bg-amber-500 selection:text-white">
 
-  <!-- Toast Notifikasi -->
-  <div id="cpToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-slate-900 text-amber-300 border border-amber-500/40 px-4 py-3 text-xs font-semibold shadow-2xl"></div>
+    <!-- Input file tersembunyi khusus akses Admin -->
+    <input type="file" id="headerLogoInput" accept="image/*" class="hidden" onchange="handleHeaderLogoUpload(event)">
+    <input type="file" id="heroPhotoInput" accept="image/*" class="hidden" onchange="handleHeroPhotoUpload(event)">
+    <input type="file" id="slideImageInput" accept="image/*" class="hidden" onchange="handleSlideImageUpload(event)">
+    <input type="file" id="indexCardImageInput" accept="image/*" class="hidden" onchange="handleIndexCardImageUpload(event)">
+    <input type="file" id="serviceCardImageInput" accept="image/*" class="hidden" onchange="handleServiceCardImageUpload(event)">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="#beranda" class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-display font-extrabold text-sm shrink-0 border-2 border-amber-300">
-            MJT
-          </div>
-          <div class="min-w-0">
-            <div class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white truncate">CV. MUSTOFA JAYA TEKNIK</div>
-            <div class="text-[11px] text-amber-400 truncate">Electrical &amp; Mechanical Engineering Services</div>
-          </div>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
-          <a href="#beranda" class="hover:text-amber-400 transition">Beranda</a>
-          <a href="#tentang" class="hover:text-amber-400 transition">Tentang Kami</a>
-          <a href="#layanan" class="hover:text-amber-400 transition">Layanan Jasa</a>
-          <a href="#sop" class="hover:text-amber-400 transition">13 Tahap SOP</a>
-          <a href="#kontak" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">Minta Penawaran</a>
-        </nav>
-
-        <div class="flex items-center gap-2 md:hidden">
-          <a href="#kontak" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Penawaran</a>
-          <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="p-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+    <!-- Notifikasi status penyimpanan gambar -->
+    <div id="storageStatusToast" class="hidden fixed bottom-24 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 text-amber-300 border border-amber-500/40 px-4 py-3 text-xs font-medium shadow-2xl">
+        <div class="flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i>
+            <span id="storageStatusText">Perubahan media siap disimpan ke index.html / GitHub.</span>
         </div>
-      </div>
-
-      <!-- Menu Mobile -->
-      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800 space-y-2 text-xs font-semibold">
-        <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-slate-200">Beranda</a>
-        <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-slate-200">Tentang Kami</a>
-        <a href="#layanan" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-slate-200">Layanan Jasa</a>
-        <a href="#sop" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-900 text-slate-200">13 Tahap SOP</a>
-        <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold">Minta Penawaran</a>
-      </div>
     </div>
-  </header>
 
-  <!-- Hero Section -->
-  <section id="beranda" class="bg-slate-950 text-white py-16 sm:py-24 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span>Mitra Workshop &amp; Lapangan Industri Jawa Timur</span>
-          </div>
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
-            Solusi Rewinding <span class="text-amber-400">Elektromotor, Generator &amp; Purifikasi Trafo</span> Industri
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            CV. Mustofa Jaya Teknik melayani perbaikan dan perawatan mesin kelistrikan &amp; mekanikal industri dengan standar kerja terukur (13 Tahap SOP), material tembaga &amp; isolasi berkualitas tinggi, serta pengujian akhir sebelum serah terima.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#kontak" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm inline-flex items-center gap-2 transition shadow-lg">
-              <i data-lucide="file-text" class="w-4 h-4"></i>
-              <span>Ajukan Permintaan Penawaran</span>
-            </a>
-            <a href="#layanan" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm inline-flex items-center gap-2 transition">
-              <span>Lihat Layanan Kami</span>
-              <i data-lucide="arrow-down" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <div class="text-xs font-semibold text-amber-400">STANDAR KUALITAS WORKSHOP</div>
-                <div class="font-display font-bold text-lg text-white">Keunggulan Teknis MJT</div>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                <i data-lucide="zap" class="w-6 h-6"></i>
-              </div>
-            </div>
-
-            <div class="space-y-3.5 text-xs sm:text-sm">
-              <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">1</span>
-                <div>
-                  <strong class="text-white block">13 Tahap SOP Terkontrol</strong>
-                  <span class="text-slate-400">Mulai dari inspeksi awal, megger test, rewinding presisi, hingga uji beban.</span>
+    <!-- Header & Navigasi -->
+    <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 text-white">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-16 sm:min-h-20 py-2 gap-2">
+                <!-- Logo & Identitas -->
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <button type="button" id="brandLogoTrigger" onclick="handleBrandLogoButtonClick()" title="CV. Mustofa Jaya Teknik" class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 overflow-hidden shrink-0 cursor-pointer border border-amber-300/40 group">
+                        <img id="brandLogoImg" src="" alt="Logo CV. Mustofa Jaya Teknik" class="hidden w-full h-full object-contain bg-white/95">
+                        <i id="brandLogoFallbackIcon" data-lucide="zap" class="w-5 h-5 sm:w-6 sm:h-6 text-slate-950"></i>
+                        <span class="admin-only hidden absolute inset-x-0 bottom-0 bg-slate-950/85 text-[9px] font-bold text-amber-300 text-center py-0.5 leading-none">Ganti</span>
+                    </button>
+                    <div class="leading-tight min-w-0">
+                        <span class="block font-display font-extrabold text-xs sm:text-base tracking-tight text-white truncate">CV. MUSTOFA JAYA TEKNIK</span>
+                        <span class="block text-[9px] sm:text-xs font-medium text-amber-400 tracking-wider uppercase truncate">Electrical &amp; Mechanical</span>
+                    </div>
                 </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">2</span>
-                <div>
-                  <strong class="text-white block">Oven Pengeringan Suhu Terkontrol</strong>
-                  <span class="text-slate-400">Proses varnishing &amp; baking 110°C untuk daya tahan isolasi optimal.</span>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300 shrink-0">
+                    <a href="#tentang" class="hover:text-amber-400 transition-colors whitespace-nowrap">Tentang Kami</a>
+                    <a href="#layanan" class="hover:text-amber-400 transition-colors whitespace-nowrap">Layanan</a>
+                    <a href="#sop" class="hover:text-amber-400 transition-colors whitespace-nowrap">SOP Kerja</a>
+                    <a href="#keunggulan" class="hover:text-amber-400 transition-colors whitespace-nowrap">Keunggulan</a>
+                    <a href="#klien" class="hover:text-amber-400 transition-colors whitespace-nowrap">Mitra Industri</a>
+                    <a href="#kontak" class="hover:text-amber-400 transition-colors whitespace-nowrap">Kontak</a>
+                </nav>
+
+                <!-- Tombol Aksi -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" id="adminPortalBtn" onclick="openPortalModal()" class="admin-only hidden px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                        <span>Portal Admin</span>
+                    </button>
+                    <button type="button" id="adminLogoutBtn" onclick="logoutAdminSession()" class="admin-only hidden px-2.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/40 text-xs font-semibold transition-all cursor-pointer items-center gap-1 whitespace-nowrap" title="Keluar dari Mode Admin">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                    <button type="button" id="narrationToggleBtn" onclick="toggleProfileNarration()" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="volume-2" class="w-4 h-4 shrink-0"></i>
+                        <span id="narrationBtnLabel">Putar Profil Bersuara</span>
+                    </button>
+                    <button type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 cursor-pointer shrink-0" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
                 </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">3</span>
-                <div>
-                  <strong class="text-white block">Layanan Workshop &amp; On-Site</strong>
-                  <span class="text-slate-400">Siap mendukung kebutuhan pabrik di Mojokerto, Sidoarjo, Pasuruan, Surabaya &amp; sekitarnya.</span>
-                </div>
-              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tentang Kami -->
-  <section id="tentang" class="py-16 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 space-y-4">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Profil Perusahaan</div>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
-            Mengutamakan Ketelitian Teknis, Ketepatan Waktu &amp; Keandalan Unit
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            <strong>CV. Mustofa Jaya Teknik</strong> bergerak di bidang jasa perbaikan, penggulungan ulang (rewinding), rekondisi mekanikal, dan pemeliharaan peralatan listrik industri. Kami memahami bahwa berhentinya satu unit elektromotor, pompa, atau trafo dapat menghambat lini produksi Anda.
-          </p>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Oleh karena itu, setiap unit yang masuk dikerjakan berdasarkan spesifikasi pabrikan, menggunakan kawat tembaga email murni, kertas isolasi Nomex, serta dokumentasi hasil pengujian tahanan isolasi dan arus kerja sebelum diserahkan kembali.
-          </p>
         </div>
 
-        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-            <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center">
-              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
-            </div>
-            <div class="font-display font-extrabold text-2xl text-slate-900">13 Tahap</div>
-            <div class="text-xs text-slate-600">Standar Operasional Prosedur (SOP) pengerjaan setiap unit.</div>
-          </div>
-          <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
-              <i data-lucide="flame" class="w-5 h-5"></i>
-            </div>
-            <div class="font-display font-extrabold text-2xl text-slate-900">Oven 110°C</div>
-            <div class="text-xs text-slate-600">Proses impregnasi varnish &amp; pengeringan lilitan terukur.</div>
-          </div>
-          <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-            <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center">
-              <i data-lucide="wrench" class="w-5 h-5"></i>
-            </div>
-            <div class="font-display font-extrabold text-2xl text-slate-900">6 Spesialisasi</div>
-            <div class="text-xs text-slate-600">Elektromotor, Generator, Trafo, Submersible Pump &amp; Mesin Las.</div>
-          </div>
-          <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-2">
-            <div class="w-10 h-10 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-5 h-5"></i>
-            </div>
-            <div class="font-display font-extrabold text-2xl text-slate-900">Jawa Timur</div>
-            <div class="text-xs text-slate-600">Berbasis di Mojokerto dan siap melayani kawasan industri sekitar.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Layanan Jasa -->
-  <section id="layanan" class="py-16 sm:py-20 bg-white border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      <div class="max-w-2xl space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Bidang Layanan</div>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Layanan Perbaikan &amp; Perawatan Teknis</h2>
-        <p class="text-sm text-slate-600">Penanganan menyeluruh untuk kebutuhan kelistrikan dan mekanikal pabrik maupun proyek konstruksi.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
-            <i data-lucide="cog" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-slate-900">Rewinding &amp; Elektromotor</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Gulung ulang stator &amp; rotor elektromotor 1 phase maupun 3 phase berbagai kapasitas kW/HP, penggantian bearing, perbaikan shaft, dan bubut housing.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold">
-            <i data-lucide="battery-charging" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-slate-900">Generator AC / DC</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Perbaikan kumparan stator, exciter, rotating diode, AVR, serta pengujian tegangan dan frekuensi output generator industri.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
-            <i data-lucide="droplets" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-slate-900">Purifikasi Oli Trafo</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Penyaringan dan pemurnian minyak isolasi transformator untuk menghilangkan kadar air, gas terlarut, dan partikel guna memulihkan tegangan tembus (BDV).
-          </p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold">
-            <i data-lucide="layers" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-slate-900">Packing Fullset Trafo</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Penggantian gasket/packing fullset transformator, perawatan bushing, konservator, serta penanganan kebocoran oli trafo distribusi &amp; daya.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
-            <i data-lucide="waves" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-slate-900">Submersible Pump</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Rewinding motor pompa celup (air bersih maupun limbah/slurry), penggantian mechanical seal, kabel submersible, dan uji kedap air.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold">
-            <i data-lucide="cpu" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-slate-900">Welding Machine</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Perbaikan mesin las trafo maupun inverter industri, penggantian kumparan sekunder/primer, dan kalibrasi arus pengelasan.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 13 Tahap SOP -->
-  <section id="sop" class="py-16 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="max-w-2xl space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Jaminan Mutu Pengerjaan</div>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">13 Tahap Standar Operasional Prosedur (SOP)</h2>
-        <p class="text-sm text-slate-600">Setiap unit melewati alur kerja terstruktur dan terdokumentasi dari penerimaan hingga serah terima.</p>
-      </div>
-
-      <div id="sopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </div>
-  </section>
-
-  <!-- Form Permintaan Penawaran & Kontak -->
-  <section id="kontak" class="py-16 sm:py-20 bg-slate-950 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5 space-y-6">
-          <div class="space-y-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Hubungi Kami</div>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Konsultasi Teknis &amp; Permintaan Penawaran</h2>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Kirimkan spesifikasi unit atau kebutuhan layanan Anda. Tim teknis dan sales kami akan segera menghubungi Anda untuk survei maupun penawaran resmi.
-            </p>
-          </div>
-
-          <div class="space-y-4 text-sm">
-            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-3">
-              <i data-lucide="building-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-              <div>
-                <div class="font-bold text-white">Workshop &amp; Kantor</div>
-                <div class="text-slate-400 text-xs mt-0.5">Kec. Jetis, Kabupaten Mojokerto, Jawa Timur</div>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-3">
-              <i data-lucide="phone" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-              <div>
-                <div class="font-bold text-white">Telepon / WhatsApp Layanan</div>
-                <div class="text-slate-400 text-xs mt-0.5">0812-3456-7890 (Workshop) • 0812-3456-7891 (Sales)</div>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-3">
-              <i data-lucide="mail" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-              <div>
-                <div class="font-bold text-white">Email Resmi</div>
-                <div class="text-slate-400 text-xs mt-0.5">cvmustofaj@gmail.com</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <form onsubmit="submitInquiryForm(event)" class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-            <div>
-              <h3 class="font-display font-bold text-lg text-slate-900">Formulir Permintaan Jasa / Penawaran</h3>
-              <p class="text-xs text-slate-500">Data otomatis tercatat ke sistem administrasi kami.</p>
-            </div>
-            <button type="button" onclick="toggleGasConfigBox()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
-              Atur URL Apps Script
+        <!-- Menu Mobile -->
+        <div id="mobileNavDrawer" class="hidden xl:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-2 text-sm">
+            <a href="#tentang" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tentang Kami</a>
+            <a href="#layanan" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Layanan Utama</a>
+            <a href="#sop" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tahapan &amp; SOP Kerja</a>
+            <a href="#keunggulan" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Keunggulan Kompetitif</a>
+            <a href="#klien" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Mitra Industri</a>
+            <a href="#kontak" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Kontak &amp; Penawaran</a>
+            <button type="button" onclick="closeMobileMenu(); toggleProfileNarration();" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold text-left flex items-center justify-between cursor-pointer">
+                <span>Putar / Jeda Narasi Suara</span>
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
             </button>
-          </div>
+            <button type="button" onclick="closeMobileMenu(); openSlideModal(0, true);" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 text-slate-950 font-bold text-left flex items-center justify-between cursor-pointer">
+                <span>Buka Presentasi &amp; Slide Bergambar</span>
+                <i data-lucide="presentation" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </header>
 
-          <!-- Pengaturan URL Google Apps Script (Opsional / Tersimpan di Browser) -->
-          <div id="gasConfigBox" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2 text-xs">
-            <label class="block font-bold text-slate-800">URL Web App Google Apps Script (`kode.gs`)</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/...../exec" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-              <button type="button" onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold cursor-pointer">Simpan URL</button>
+    <!-- Hero Section -->
+    <section class="hero-pattern text-white pt-8 pb-14 sm:pt-16 sm:pb-24 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Kolom Kiri -->
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] sm:text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                        <span>Solusi Perawatan &amp; Perbaikan Mesin Industri Terpercaya</span>
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                        Spesialis Jasa Rewinding, Elektromotor, Generator, Welding Machine, Submersible Pump, Purifikasi Trafo serta <span class="text-amber-400">Penggantian Packing Fullset Trafo</span> dengan standar teknis presisi tinggi.
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        <strong>CV. MUSTOFA JAYA TEKNIK</strong> mendukung kelancaran operasional pabrik, manufaktur, dan proyek industri melalui pengerjaan kumparan berstandar isolasi tinggi, pengujian kelayakan terukur, serta tim teknisi berpengalaman.
+                    </p>
+
+                    <!-- Kartu Presentasi & Gambar Slide Aktif -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                                    <i data-lucide="presentation" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="font-display font-bold text-sm text-white">Presentasi Bergambar &amp; Bersuara</h2>
+                                    <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Penjelasan visual per slide yang dilengkapi narasi suara otomatis.</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openSlideModal(currentSlideIndex, true)" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-amber-500/15">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span>Mulai Presentasi</span>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img id="calloutActiveSlideThumb" src="" alt="Pratinjau Slide Aktif" class="w-14 h-14 rounded-xl object-cover border border-slate-700 bg-slate-950 shrink-0">
+                                <div class="min-w-0">
+                                    <h2 id="calloutActiveSlideTitle" class="font-display font-bold text-xs sm:text-sm text-white truncate">Slide 1: CV. Mustofa Jaya Teknik</h2>
+                                    <p id="calloutActiveSlideDesc" class="text-[11px] text-slate-400 line-clamp-2 mt-0.5">Klik untuk membuka slide bergambar atau unggah foto slide saat mode Admin.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="startSlideShowFromCard()" class="flex-1 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-bold cursor-pointer flex items-center justify-center gap-1.5">
+                                    <i data-lucide="volume-2" class="w-4 h-4 shrink-0"></i>
+                                    <span>Suara Slide</span>
+                                </button>
+                                <button type="button" onclick="stopSlideShowFromCard()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer shrink-0" aria-label="Hentikan Suara Slide">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                        <a href="#indeks-profil" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                            <span>Buka Indeks Isi</span>
+                        </a>
+                        <a href="#kontak" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-md">
+                            <i data-lucide="file-text" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <span>Minta Penawaran</span>
+                        </a>
+                        <button type="button" onclick="openSlideModal(4, true)" class="px-4 py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>Lihat 13 Tahap SOP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Foto Profil Utama & Kontrol Slide Cepat -->
+                <div class="lg:col-span-5 min-w-0">
+                    <div class="rounded-3xl bg-slate-900/95 border border-slate-800 p-3.5 sm:p-5 shadow-2xl space-y-4">
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-[16/10]">
+                            <img id="heroProfileImg" src="" alt="Workshop & Layanan CV. Mustofa Jaya Teknik" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">Workshop &amp; Field Service</span>
+                                    <p class="font-display font-bold text-xs sm:text-base text-white truncate">Rewinding, Motor Listrik, Generator &amp; Trafo</p>
+                                </div>
+                                <button type="button" onclick="triggerHeroPhotoUpload()" class="admin-only hidden px-3 py-1.5 rounded-xl bg-slate-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 text-xs font-bold transition-all cursor-pointer items-center gap-1.5 shrink-0">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                    <span>Ganti Foto</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Slide Cepat -->
+                        <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800/90 rounded-2xl px-3 py-2.5">
+                            <button type="button" onclick="prevHeroSlide()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition-colors cursor-pointer shrink-0" title="Slide Sebelumnya">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <div class="text-center min-w-0 flex-1">
+                                <span id="heroSlideCounter" class="block text-[11px] font-bold text-amber-400 uppercase tracking-wider">Slide 1 / 7</span>
+                                <span id="heroSlideCaption" class="block text-xs text-slate-300 truncate">Profil Perusahaan &amp; Komitmen Mutu</span>
+                            </div>
+                            <button type="button" onclick="nextHeroSlide()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition-colors cursor-pointer shrink-0" title="Slide Berikutnya">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <p class="text-[11px] text-slate-600">Isi dengan URL hasil Deploy Web App dari file <code>kode.gs</code>.</p>
-          </div>
+        </div>
+    </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Perusahaan / Instansi *</label>
-              <input type="text" id="inqCompany" required placeholder="Contoh: PT Karya Baja Nusantara" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+    <!-- Indeks Bagian Profil & Presentasi -->
+    <section id="indeks-profil" class="py-12 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Navigasi Cepat</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Indeks Bagian Profil &amp; Presentasi</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5">Akses langsung setiap topik profil perusahaan atau buka slide bergambar interaktif.</p>
+                </div>
+                <button type="button" onclick="openSlideModal(0, true)" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-amber-500/15 transition-all cursor-pointer flex items-center gap-2 self-start sm:self-auto shrink-0">
+                    <i data-lucide="presentation" class="w-4 h-4"></i>
+                    <span>Buka Slide Bergambar</span>
+                </button>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama PIC / Kontak *</label>
-              <input type="text" id="inqPic" required placeholder="Contoh: Pak Hendra" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+
+            <div id="indexCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami, Visi & Misi -->
+    <section id="tentang" class="py-12 sm:py-20 bg-white border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">02. Profil Perusahaan</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">Tentang CV. Mustofa Jaya Teknik</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Kami bergerak di bidang jasa perbaikan, rewinding, dan perawatan peralatan kelistrikan serta mekanikal industri. Setiap unit yang masuk diperiksa secara menyeluruh untuk memastikan keandalan operasi jangka panjang.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-slate-950 text-white space-y-2 border border-slate-800">
+                        <div class="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
+                            <i data-lucide="target" class="w-4 h-4"></i>
+                            <span>Visi Perusahaan</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            Menjadi mitra jasa teknik kelistrikan dan mekanikal industri yang unggul, presisi, responsif, dan terpercaya di tingkat regional maupun nasional.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-50 border border-slate-200/90 rounded-3xl p-5 sm:p-8">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center font-bold shrink-0">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">6 Misi Utama Perusahaan</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">01. Kualitas Material</span>
+                            Menggunakan kawat tembaga, material isolasi, bearing, dan komponen pendukung standar industri.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">02. Presisi Teknis</span>
+                            Menerapkan standar pengerjaan terukur mulai dari pengukuran awal, penggulungan, hingga uji beban/tahanan.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">03. Ketepatan Waktu</span>
+                            Menjaga jadwal pengerjaan agar downtime mesin produksi klien tetap terkendali.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">04. Keselamatan Kerja (K3)</span>
+                            Mengutamakan prosedur keselamatan kerja yang ketat di workshop maupun lokasi proyek.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">05. Transparansi &amp; Dokumentasi</span>
+                            Menyediakan laporan kondisi unit, dokumentasi proses, serta rekomendasi perawatan preventif.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                            <span class="font-display font-extrabold text-amber-600 block mb-1">06. Layanan Responsif</span>
+                            Memberikan konsultasi teknis cepat dan dukungan purna jual yang bertanggung jawab.
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
+        </div>
+    </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp / Telepon *</label>
-              <input type="tel" id="inqPhone" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+    <!-- Layanan Utama Kami -->
+    <section id="layanan" class="py-12 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-8 sm:mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">03. Ruang Lingkup Pekerjaan</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Layanan Utama Kami</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1.5">Penanganan menyeluruh untuk peralatan rotasi, mesin las, pompa celup, dan transformator industri.</p>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Layanan *</label>
-              <select id="inqService" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                <option value="Rewinding & Elektromotor">Rewinding &amp; Elektromotor</option>
-                <option value="Generator AC / DC">Generator AC / DC</option>
-                <option value="Purifikasi Trafo">Purifikasi Trafo</option>
-                <option value="Packing Fullset Trafo">Packing Fullset Trafo</option>
-                <option value="Submersible Pump">Submersible Pump</option>
-                <option value="Welding Machine">Welding Machine</option>
-              </select>
+
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Tahapan & SOP Kerja (13 Tahap) -->
+    <section id="sop" class="py-12 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">04. Standar Operasional Prosedur</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">13 Tahap SOP Pekerjaan Terukur</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl">Alur kerja sistematis dari penerimaan unit hingga pengujian akhir dan penyerahan resmi kepada pelanggan.</p>
+                </div>
+                <button type="button" onclick="openSlideModal(4, true)" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 self-start md:self-auto shrink-0">
+                    <i data-lucide="eye" class="w-4 h-4 text-amber-400"></i>
+                    <span>Lihat di Slide Presentasi</span>
+                </button>
             </div>
-          </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Spesifikasi Unit &amp; Keluhan *</label>
-            <textarea id="inqSpec" rows="3" required placeholder="Contoh: Elektromotor 75 kW / 3 Phase / 1470 RPM, kondisi lilitan terbakar & perlu cek bearing." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
-          </div>
+            <div id="sopStepsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </div>
+    </section>
 
-          <div id="inqStatusAlert" class="hidden p-3.5 rounded-2xl text-xs font-semibold"></div>
+    <!-- Keunggulan Kompetitif -->
+    <section id="keunggulan" class="py-12 sm:py-20 bg-slate-950 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-8 sm:mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">05. Mengapa Memilih Kami</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-1">Keunggulan Kompetitif</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-1.5">Didukung peralatan pengujian, proses pemanasan/pengeringan terukur, dan komitmen mutu tinggi.</p>
+            </div>
 
-          <button type="submit" id="inqSubmitBtn" class="w-full py-3 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm cursor-pointer transition shadow">
-            Kirim Permintaan Penawaran
-          </button>
-        </form>
-      </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Teknisi Berpengalaman</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Ditangani tenaga teknis terampil di bidang kelistrikan dan mekanikal industri.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Oven &amp; Pengeringan 110°C</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Proses baking/pengeringan isolasi terkontrol untuk meningkatkan ketahanan dielektrik.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Dokumentasi &amp; Pengujian</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Dilengkapi pencatatan teknis, pengecekan tahanan isolasi, dan uji fungsi sebelum serah terima.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Standar K3 &amp; Keamanan</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Mematuhi prosedur keselamatan kerja untuk melindungi personel, unit, dan lingkungan pabrik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mitra Industri -->
+    <section id="klien" class="py-12 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">06. Sektor Klien</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Mitra &amp; Sektor Industri</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1.5">Melayani berbagai sektor industri yang mengandalkan kontinuitas mesin produksi.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Manufaktur &amp; Pabrik</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Industri Logam &amp; Baja</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Makanan &amp; Minuman</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Kertas &amp; Kemasan</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Pengolahan Air &amp; Pompa</div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 font-display font-bold text-xs sm:text-sm text-slate-800">Konstruksi &amp; Proyek</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Permintaan Penawaran -->
+    <section id="kontak" class="py-12 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">07. Hubungi Kami</span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Kontak &amp; Penawaran</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1.5">Konsultasikan kebutuhan rewinding, perbaikan unit, purifikasi, maupun penggantian packing trafo Anda.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/90 space-y-3 text-sm text-slate-700">
+                        <div class="font-display font-bold text-slate-900 text-base">CV. MUSTOFA JAYA TEKNIK</div>
+                        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                            <span>Workshop &amp; Layanan Lapangan — Siap melayani area industri &amp; proyek.</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                            <i data-lucide="phone" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <a href="tel:+6281234567890" class="hover:text-amber-600 font-medium">+62 812-3456-7890 (Kantor / Workshop)</a>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                            <i data-lucide="mail" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <a href="mailto:sales@mustofajayateknik.co.id" class="hover:text-amber-600 font-medium">sales@mustofajayateknik.co.id</a>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                            <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <span>Senin – Sabtu: 08.00 – 17.00 WIB (Layanan darurat sesuai jadwal)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-950 text-white border border-slate-800 space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Kontak Sales &amp; Marketing</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">Respon Cepat</span>
+                        </div>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-white">Tim Sales &amp; Penawaran (Unit 1)</div>
+                                    <div class="text-slate-400 text-xs">Rewinding, Motor Listrik, Generator &amp; Welding</div>
+                                </div>
+                                <a href="https://wa.me/6281234567891?text=Halo%20Sales%20CV.%20Mustofa%20Jaya%20Teknik%2C%20saya%20ingin%20konsultasi%20layanan%20teknik." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    <span>WhatsApp Sales</span>
+                                </a>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-white">Tim Proyek &amp; Trafo (Unit 2)</div>
+                                    <div class="text-slate-400 text-xs">Purifikasi Trafo, Packing Fullset &amp; Submersible</div>
+                                </div>
+                                <a href="https://wa.me/6281234567892?text=Halo%20Tim%20Trafo%20CV.%20Mustofa%20Jaya%20Teknik%2C%20saya%20ingin%20tanya%20jadwal%20%26%20penawaran." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1">
+                                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                                    <span>Hubungi Proyek</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="quoteRequestForm" onsubmit="handleQuoteFormSubmit(event)" class="p-5 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Formulir Permintaan Penawaran / Konsultasi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="quoteName" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap / Perusahaan</label>
+                                <input type="text" id="quoteName" required placeholder="Contoh: PT Maju Jaya Industri" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label for="quotePhone" class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp / Telepon</label>
+                                <input type="text" id="quotePhone" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="quoteService" class="block text-xs font-semibold text-slate-700 mb-1">Jenis Layanan / Unit</label>
+                            <select id="quoteService" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-amber-500">
+                                <option value="Jasa Rewinding & Elektromotor">Jasa Rewinding &amp; Elektromotor</option>
+                                <option value="Generator AC / DC">Generator AC / DC</option>
+                                <option value="Welding Machine">Welding Machine</option>
+                                <option value="Submersible Pump">Submersible Pump</option>
+                                <option value="Purifikasi Trafo">Purifikasi Trafo</option>
+                                <option value="Penggantian Packing Fullset Trafo">Penggantian Packing Fullset Trafo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="quoteNotes" class="block text-xs font-semibold text-slate-700 mb-1">Detail Spesifikasi / Keluhan Unit</label>
+                            <textarea id="quoteNotes" rows="3" placeholder="Sebutkan kapasitas (kW/kVA/HP), tegangan, atau kondisi unit saat ini..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Permintaan</span>
+                        </button>
+                        <div id="quoteFormFeedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>&copy; <span id="footerYear">2026</span> <strong>CV. MUSTOFA JAYA TEKNIK</strong>. Seluruh hak cipta dilindungi.</div>
+            <div class="text-slate-500">Electrical &amp; Mechanical Engineering Services</div>
+        </div>
+    </footer>
+
+    <!-- Bar Narasi Suara Mengambang -->
+    <div id="floatingNarrationBar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl rounded-2xl bg-slate-950/95 text-white border border-slate-800 px-3 sm:px-4 py-2.5 sm:py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div id="narrationEq" class="hidden sm:flex items-end gap-1 h-6 px-1 shrink-0">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+            <div class="min-w-0">
+                <div id="narrationTitle" class="font-display font-bold text-xs sm:text-sm text-white truncate">Narasi Profil CV. Mustofa Jaya Teknik</div>
+                <div id="narrationSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 truncate">Klik Putar untuk mendengarkan narasi suara.</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button type="button" onclick="prevNarrationSegment()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 cursor-pointer" title="Bagian Sebelumnya">
+                <i data-lucide="skip-back" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </button>
+            <button type="button" id="floatingPlayPauseBtn" onclick="toggleProfileNarration()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer flex items-center gap-1">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                <span id="floatingPlayLabel">Putar</span>
+            </button>
+            <button type="button" onclick="nextNarrationSegment()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 cursor-pointer" title="Bagian Berikutnya">
+                <i data-lucide="skip-forward" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </button>
+            <button type="button" onclick="stopNarration()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer" title="Hentikan Suara">
+                <i data-lucide="square" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="bg-slate-950 border-t border-slate-900 text-slate-400 py-8 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>&copy; <span id="footerYear"></span> <strong class="text-white">CV. Mustofa Jaya Teknik</strong>. Hak Cipta Dilindungi.</div>
-      <div>Spesialis Rewinding Elektromotor, Generator, Welding Machine, Submersible Pump &amp; Trafo.</div>
+    <!-- Modal Presentasi Slide Bergambar -->
+    <div id="slidePresentationModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-slate-800 text-white shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800 bg-slate-950/70">
+                <div class="min-w-0">
+                    <span id="modalSlideBadge" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Slide 1 dari 7</span>
+                    <h3 id="modalSlideTitle" class="font-display font-bold text-sm sm:text-xl text-white truncate">Profil Perusahaan CV. Mustofa Jaya Teknik</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="modalNarrationBtn" onclick="toggleSlideNarration()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        <span id="modalNarrationBtnText">Suara Slide</span>
+                    </button>
+                    <button type="button" onclick="closeSlideModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer" aria-label="Tutup Slide">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 slide-enter">
+                <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-[16/9] max-h-[380px] w-full">
+                    <img id="modalSlideImg" src="" alt="Ilustrasi Slide" class="w-full h-full object-cover">
+                    <button type="button" onclick="triggerSlideImageUpload()" class="admin-only hidden absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 text-xs font-bold cursor-pointer items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Upload Gambar Slide</span>
+                    </button>
+                </div>
+                <p id="modalSlideBody" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-t border-slate-800 bg-slate-950/70">
+                <button type="button" onclick="prevModalSlide()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold cursor-pointer flex items-center gap-1.5">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>Sebelumnya</span>
+                </button>
+                <div id="modalSlideDots" class="hidden sm:flex items-center gap-1.5"></div>
+                <button type="button" onclick="nextModalSlide()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                    <span>Berikutnya</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
     </div>
-  </footer>
 
-  <script>
-    // Ganti URL di bawah ini dengan URL Web App hasil Deploy dari kode.gs jika ingin langsung aktif tanpa input manual
-    const DEFAULT_GAS_WEBAPP_URL = "";
-    const GAS_STORAGE_KEY = "mjt_cp_gas_url_v1";
+    <!-- Modal Login / Portal Admin -->
+    <div id="adminPortalModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center">
+        <div class="w-full max-w-3xl rounded-3xl bg-white text-slate-900 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-slate-950 text-white">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                    <h3 class="font-display font-bold text-sm sm:text-lg truncate">Portal Admin — CV. Mustofa Jaya Teknik</h3>
+                </div>
+                <button type="button" onclick="closePortalModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer shrink-0" aria-label="Tutup Portal Admin">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-    const SOP_LIST = [
-      "Penerimaan & pencatatan identitas unit serta keluhan pelanggan",
-      "Inspeksi awal fisik, mechanical, dan kelengkapan komponen",
-      "Pengukuran tahanan isolasi, kontinuitas, dan data kelistrikan awal",
-      "Pembongkaran komponen secara terukur dan berlabel",
-      "Pembersihan bagian stator, rotor, housing, dan jalur pendinginan",
-      "Evaluasi kerusakan & penyusunan rincian pekerjaan/kebutuhan material",
-      "Proses rewinding / perbaikan mekanikal sesuai spesifikasi teknis",
-      "Varnishing / impregnasi dan pengeringan oven suhu terkontrol",
-      "Perakitan kembali, penyetelan clearance, dan penggantian bearing/seal",
-      "Pengujian tahanan isolasi, putaran/arus beban, dan uji fungsi unit",
-      "Pengecatan pelindung & finishing kebersihan unit",
-      "Dokumentasi hasil pemeriksaan & pengujian akhir",
-      "Serah terima unit beserta informasi perawatan lanjutan"
-    ];
+            <!-- Form Login PIN -->
+            <div id="adminLoginBox" class="p-5 sm:p-8 space-y-4">
+                <p class="text-sm text-slate-600">Masukkan PIN Admin untuk mengaktifkan pengelolaan gambar, tautan Google Drive, ekspor HTML, dan publikasi ke GitHub.</p>
+                <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="adminPinInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">PIN Admin</label>
+                        <input type="password" id="adminPinInput" required placeholder="Masukkan PIN Admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div id="adminLoginError" class="hidden text-xs font-semibold text-rose-600">PIN tidak sesuai. Silakan coba kembali.</div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold text-sm cursor-pointer">
+                        Masuk Mode Admin
+                    </button>
+                </form>
+            </div>
 
-    function showToast(msg) {
-      const el = document.getElementById("cpToast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__cpToastTimer);
-      window.__cpToastTimer = setTimeout(function () {
-        el.classList.add("hidden");
-      }, 3200);
-    }
+            <!-- Panel Kontrol Admin Aktif -->
+            <div id="adminDashboardBox" class="hidden p-4 sm:p-6 overflow-y-auto space-y-6 text-sm">
+                <!-- 1. Pasang Gambar via Tautan Google Drive -->
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                    <div class="font-display font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="hard-drive" class="w-4 h-4 text-amber-600"></i>
+                        <span>Pasang Gambar dari Link Google Drive</span>
+                    </div>
+                    <p class="text-xs text-slate-600">Pastikan izin file di Google Drive diatur ke <strong>Siapa saja yang memiliki link</strong>, lalu pilih target media dan tempel link-nya.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <select id="gdriveTargetSelect" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium">
+                            <option value="logo">Logo Perusahaan</option>
+                            <option value="hero">Foto Profil Utama (Hero)</option>
+                            <option value="slide-0">Slide 1</option>
+                            <option value="slide-1">Slide 2</option>
+                            <option value="slide-2">Slide 3</option>
+                            <option value="slide-3">Slide 4</option>
+                            <option value="slide-4">Slide 5</option>
+                            <option value="slide-5">Slide 6</option>
+                            <option value="slide-6">Slide 7</option>
+                            <option value="service-0">Layanan: Rewinding &amp; Elektromotor</option>
+                            <option value="service-1">Layanan: Generator AC / DC</option>
+                            <option value="service-2">Layanan: Welding Machine</option>
+                            <option value="service-3">Layanan: Submersible Pump</option>
+                            <option value="service-4">Layanan: Purifikasi Trafo</option>
+                            <option value="service-5">Layanan: Packing Fullset Trafo</option>
+                        </select>
+                        <input type="text" id="gdriveImageLinkInput" placeholder="https://drive.google.com/file/d/.../view" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                        <button type="button" onclick="applyGoogleDriveImageUrl()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">
+                            Terapkan Link
+                        </button>
+                    </div>
+                    <span id="gdriveImageFeedback" class="hidden text-xs"></span>
+                </div>
 
-    function toggleMobileMenu() {
-      const menu = document.getElementById("mobileMenu");
-      if (menu) menu.classList.toggle("hidden");
-    }
-    window.toggleMobileMenu = toggleMobileMenu;
+                <!-- 2. Galeri Dokumentasi Pekerjaan -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-display font-bold text-slate-900">Galeri Dokumentasi Pekerjaan</div>
+                        <label class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="image-plus" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>Tambah Foto Galeri</span>
+                            <input type="file" accept="image/*" multiple class="hidden" onchange="handleGalleryPhotosUpload(event)">
+                        </label>
+                    </div>
+                    <div id="uploadedGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
 
-    function getSavedGasUrl() {
-      try {
-        const saved = localStorage.getItem(GAS_STORAGE_KEY);
-        if (saved && saved.trim()) return saved.trim();
-      } catch (err) {
-        console.warn("Gagal membaca URL Apps Script:", err);
-      }
-      return DEFAULT_GAS_WEBAPP_URL;
-    }
+                <!-- 3. Ekspor HTML Permanen & Publish ke GitHub -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-display font-bold text-slate-900">Simpan Permanen &amp; Publish GitHub</div>
+                        <button type="button" onclick="exportStandaloneHtml()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Unduh HTML Siap Share (index.html)</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="ghOwnerInput" placeholder="Owner GitHub (mis. cvmustofaj-collab)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                        <input type="text" id="ghRepoInput" placeholder="Repo (mis. Company-profile)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                        <input type="text" id="ghBranchInput" placeholder="Branch (mis. main)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <input type="text" id="ghPathInput" placeholder="Path file (default: index.html)" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                        <input type="password" id="ghTokenInput" placeholder="GitHub Personal Access Token (PAT)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                        <button type="button" onclick="publishHtmlToGitHub()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold text-xs cursor-pointer">
+                            Publish ke GitHub
+                        </button>
+                    </div>
+                    <div id="githubPublishStatus" class="text-xs text-slate-600"></div>
+                </div>
 
-    function toggleGasConfigBox() {
-      const box = document.getElementById("gasConfigBox");
-      if (!box) return;
-      box.classList.toggle("hidden");
-      const inp = document.getElementById("gasUrlInput");
-      if (inp) inp.value = getSavedGasUrl();
-    }
-    window.toggleGasConfigBox = toggleGasConfigBox;
+                <!-- 4. Sinkronisasi Media via Google Apps Script Web App -->
+                <div id="appsScriptSyncSection" class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-display font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i>
+                            <span>Sinkronisasi Media via Google Apps Script</span>
+                        </div>
+                        <button type="button" onclick="testAppsScriptConnection()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 text-sky-700 border border-sky-300 text-[11px] font-bold cursor-pointer">
+                            Tes Koneksi
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-600">Tempelkan <strong>Web App URL</strong> berakhiran <code>/exec</code> dari Google Apps Script (akses: <em>Anyone</em>) agar gambar tersimpan di cloud dan tampil di perangkat lain.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                        <button type="button" onclick="pullMediaFromAppsScript()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer">
+                            Muat dari Apps Script
+                        </button>
+                        <button type="button" onclick="pushMediaToAppsScript()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold text-xs cursor-pointer">
+                            Kirim ke Apps Script
+                        </button>
+                    </div>
+                    <div id="appsScriptSyncStatus" class="text-xs text-slate-600"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    function saveGasUrl() {
-      const val = (document.getElementById("gasUrlInput")?.value || "").trim();
-      try {
-        localStorage.setItem(GAS_STORAGE_KEY, val);
-        showToast("URL Web App Apps Script disimpan.");
-      } catch (err) {
-        showToast("Gagal menyimpan URL di browser.");
-      }
-    }
-    window.saveGasUrl = saveGasUrl;
+    <script>
+        const ADMIN_PIN = "2026";
+        const STORAGE_KEYS = {
+            LOGO: "mjt_logo_v2",
+            HERO_PHOTO: "mjt_hero_photo_v2",
+            SLIDES: "mjt_slides_v2",
+            SERVICES: "mjt_services_v2",
+            GALLERY: "mjt_gallery_v2",
+            GITHUB: "mjt_github_cfg_v2",
+            APPS_SCRIPT_URL: "mjt_apps_script_url_v1"
+        };
 
-    function renderSopCards() {
-      const grid = document.getElementById("sopGrid");
-      if (!grid) return;
-      grid.innerHTML = SOP_LIST.map(function (stepText, idx) {
-        const num = idx + 1;
-        return (
-          '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-3">' +
-            '<span class="w-7 h-7 rounded-xl bg-amber-500 text-slate-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">' + num + '</span>' +
-            '<div class="text-xs sm:text-sm text-slate-700 leading-snug">' + stepText + '</div>' +
-          '</div>'
-        );
-      }).join("");
-    }
+        const EMBEDDED_DEFAULT_ASSETS = {
+            logo: "",
+            heroPhoto: "",
+            slideImages: [],
+            serviceImages: [],
+            gallery: [],
+            github: {
+                owner: "cvmustofaj-collab",
+                repo: "Company-profile",
+                branch: "main",
+                path: "index.html",
+                token: ""
+            }
+        };
 
-    async function submitInquiryForm(event) {
-      event.preventDefault();
-      const company = (document.getElementById("inqCompany")?.value || "").trim();
-      const pic = (document.getElementById("inqPic")?.value || "").trim();
-      const phone = (document.getElementById("inqPhone")?.value || "").trim();
-      const service = (document.getElementById("inqService")?.value || "").trim();
-      const spec = (document.getElementById("inqSpec")?.value || "").trim();
+        const memoryAssetStore = {
+            logo: EMBEDDED_DEFAULT_ASSETS.logo || "",
+            heroPhoto: EMBEDDED_DEFAULT_ASSETS.heroPhoto || "",
+            slideImages: Array.isArray(EMBEDDED_DEFAULT_ASSETS.slideImages) ? EMBEDDED_DEFAULT_ASSETS.slideImages.slice() : [],
+            serviceImages: Array.isArray(EMBEDDED_DEFAULT_ASSETS.serviceImages) ? EMBEDDED_DEFAULT_ASSETS.serviceImages.slice() : [],
+            gallery: Array.isArray(EMBEDDED_DEFAULT_ASSETS.gallery) ? EMBEDDED_DEFAULT_ASSETS.gallery.slice() : [],
+            appsScriptUrl: EMBEDDED_DEFAULT_ASSETS.appsScriptUrl || "",
+            github: Object.assign({
+                owner: "cvmustofaj-collab",
+                repo: "Company-profile",
+                branch: "main",
+                path: "index.html",
+                token: ""
+            }, EMBEDDED_DEFAULT_ASSETS.github || {})
+        };
 
-      if (!company || !pic || !phone || !spec) return;
+        let isAdminLoggedIn = false;
+        let currentSlideIndex = 0;
+        let activeIndexCardTarget = 0;
+        let activeServiceCardTarget = 0;
+        let logoSecretTapCount = 0;
+        let logoSecretTapTimer = null;
+        let currentNarrationIndex = 0;
+        let isNarrationPlaying = false;
+        let isSlideModalAutoPlay = false;
+        let slideAutoAdvanceTimer = null;
+        let audioCtxInstance = null;
 
-      const btn = document.getElementById("inqSubmitBtn");
-      const alertBox = document.getElementById("inqStatusAlert");
-      const gasUrl = getSavedGasUrl();
+        const INDEX_ITEMS = [
+            { id: 0, code: "01. Profil & Hero", title: "Ringkasan layanan utama & foto profil perusahaan", icon: "zap", href: "#tentang" },
+            { id: 1, code: "02. Tentang, Visi & Misi", title: "Latar belakang, visi, dan 6 misi perusahaan", icon: "building-2", href: "#tentang" },
+            { id: 2, code: "03. Layanan Utama", title: "Rewinding, generator, welding, submersible & trafo", icon: "wrench", href: "#layanan" },
+            { id: 3, code: "04. Tahap 1 & 13 Tahap 2 SOP", title: "Alur kerja terukur dari pengambilan hingga pengiriman", icon: "list-checks", href: "#sop" },
+            { id: 4, code: "05. Keunggulan Kompetitif", title: "Teknisi ahli, oven 110°C, dokumentasi & K3", icon: "award", href: "#keunggulan" },
+            { id: 5, code: "06. Mitra Industri", title: "Klien manufaktur, baja, pangan, kertas & proyek", icon: "factory", href: "#klien" },
+            { id: 6, code: "07. Kontak & Penawaran", title: "Alamat workshop, kontak resmi & jam operasional", icon: "phone-call", href: "#kontak" },
+            { id: 7, code: "08. Galeri Dokumentasi & Proyek", title: "Dokumentasi pengerjaan unit & presentasi visual", icon: "images", slideIdx: 0 }
+        ];
 
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Mengirim Permintaan...";
-      }
+        const SERVICE_ITEMS = [
+            {
+                id: 0,
+                title: "Jasa Rewinding & Elektromotor",
+                desc: "Penggulungan ulang kumparan stator/rotor elektromotor dan dinamo industri dengan material isolasi dan kawat tembaga standar tinggi.",
+                icon: "refresh-cw"
+            },
+            {
+                id: 1,
+                title: "Generator AC / DC",
+                desc: "Perbaikan, rewinding, dan perawatan sistem pembangkit listrik AC maupun DC agar suplai daya tetap stabil dan andal.",
+                icon: "zap"
+            },
+            {
+                id: 2,
+                title: "Welding Machine",
+                desc: "Servis dan perbaikan mesin las industri untuk mendukung kelancaran proses fabrikasi, konstruksi, dan perawatan pabrik.",
+                icon: "flame"
+            },
+            {
+                id: 3,
+                title: "Submersible Pump",
+                desc: "Perbaikan dan rewinding pompa celup submersible untuk kebutuhan suplai air industri, sumur dalam, maupun sirkulasi.",
+                icon: "droplets"
+            },
+            {
+                id: 4,
+                title: "Purifikasi Trafo",
+                desc: "Sirkulasi dan pemurnian minyak transformator untuk membantu menjaga kekuatan dielektrik serta memperpanjang usia pakai trafo.",
+                icon: "shield-check"
+            },
+            {
+                id: 5,
+                title: "Penggantian Packing Fullset Trafo",
+                desc: "Penggantian set gasket/packing transformator secara menyeluruh guna mencegah kebocoran oli dan menjaga kerapatan unit.",
+                icon: "layers"
+            }
+        ];
 
-      const payload = {
-        action: "submitInquiry",
-        company: company,
-        pic: pic,
-        phone: phone,
-        service: service,
-        spec: spec,
-        source: "Website Company Profile"
-      };
+        const SOP_STEPS = [
+            "Penerimaan & pencatatan identitas unit serta keluhan pelanggan",
+            "Inspeksi awal fisik, mechanical, dan kelengkapan komponen",
+            "Pengukuran tahanan isolasi, kontinuitas, dan data kelistrikan awal",
+            "Pembongkaran komponen secara terukur dan berlabel",
+            "Pembersihan bagian stator, rotor, housing, dan jalur pendinginan",
+            "Evaluasi kerusakan & penyusunan rincian pekerjaan/kebutuhan material",
+            "Proses rewinding / perbaikan mekanikal sesuai spesifikasi teknis",
+            "Varnishing / impregnasi dan pengeringan oven suhu terkontrol",
+            "Perakitan kembali, penyetelan clearance, dan penggantian bearing/seal",
+            "Pengujian tahanan isolasi, putaran/arus beban, dan uji fungsi unit",
+            "Pengecatan pelindung & finishing kebersihan unit",
+            "Dokumentasi hasil pemeriksaan & pengujian akhir",
+            "Serah terima unit beserta informasi perawatan lanjutan"
+        ];
 
-      try {
-        if (!gasUrl) {
-          throw new Error("URL Web App Apps Script belum diisi. Klik 'Atur URL Apps Script' untuk menempelkan link /exec.");
-        }
+        const SLIDES = [
+            {
+                title: "CV. Mustofa Jaya Teknik — Profil Perusahaan",
+                caption: "Spesialis Rewinding, Elektromotor, Generator, Welding, Submersible & Trafo",
+                body: "CV. Mustofa Jaya Teknik adalah mitra spesialis jasa perbaikan, penggulungan ulang atau rewinding, serta perawatan peralatan kelistrikan dan mekanikal industri. Kami menangani elektromotor, generator AC maupun DC, welding machine, pompa celup submersible, purifikasi minyak trafo, hingga penggantian packing fullset trafo dengan standar teknis presisi tinggi."
+            },
+            {
+                title: "Layanan Rewinding, Motor Listrik & Generator",
+                caption: "Pengerjaan kumparan stator, rotor, dan generator AC/DC",
+                body: "Pada layanan rewinding elektromotor dan generator AC maupun DC, tim teknisi kami melakukan pembongkaran terukur, pembersihan inti stator dan rotor, penggulungan ulang menggunakan kawat tembaga dan material isolasi kelas industri, proses varnishing, serta pengeringan oven suhu terkontrol guna mengembalikan torsi, efisiensi, dan kestabilan daya mesin Anda."
+            },
+            {
+                title: "Welding Machine & Submersible Pump",
+                caption: "Perawatan mesin las dan pompa celup industri",
+                body: "Untuk mesin las industri atau welding machine dan pompa celup submersible pump, kami memeriksa rangkaian kelistrikan, kumparan motor, sistem pendingin, mechanical seal, hingga kerapatan rumah pompa. Setiap unit diuji ketahanan isolasi serta performa operasionalnya agar siap bekerja tangguh di pabrik maupun proyek lapangan."
+            },
+            {
+                title: "Purifikasi & Penggantian Packing Fullset Trafo",
+                caption: "Menjaga kualitas isolasi minyak dan kerapatan transformator",
+                body: "Layanan purifikasi minyak transformator bertujuan menyaring kotoran, kelembapan, dan gas terlarut sehingga kekuatan dielektrik oli kembali optimal dan usia pakai trafo lebih panjang. Kami juga mengerjakan penggantian packing atau gasket fullset trafo secara menyeluruh untuk mencegah rembesan maupun kebocoran oli pada tangki, bushing, dan radiator."
+            },
+            {
+                title: "13 Tahap SOP Pekerjaan Terukur",
+                caption: "Dari inspeksi awal, pengerjaan, pengujian, hingga serah terima",
+                body: "Seluruh unit yang kami tangani wajib melewati tiga belas tahap Standar Operasional Prosedur yang ketat. Dimulai dari pencatatan identitas dan inspeksi awal, pengukuran tahanan isolasi, pembongkaran berlabel, pembersihan komponen, evaluasi teknis, proses rewinding atau perbaikan, pengeringan oven, perakitan dengan bearing dan seal baru, hingga uji beban dan serah terima resmi."
+            },
+            {
+                title: "Keunggulan Kompetitif & Komitmen K3",
+                caption: "Teknisi berpengalaman, pengujian terukur, dan standar K3",
+                body: "Keunggulan CV. Mustofa Jaya Teknik terletak pada kombinasi teknisi berpengalaman, penggunaan material berkualitas standar industri, fasilitas oven pengeringan terkontrol seratus sepuluh derajat Celcius, dokumentasi hasil pengujian yang transparan, serta penerapan prosedur Keselamatan dan Kesehatan Kerja di workshop maupun lokasi pelanggan."
+            },
+            {
+                title: "Mitra Industri & Layanan Penawaran",
+                caption: "Siap mendukung kebutuhan operasional pabrik & proyek Anda",
+                body: "Kami dipercaya oleh berbagai sektor industri mulai dari manufaktur, pabrik baja, industri makanan dan minuman, kertas, pengolahan air, hingga proyek konstruksi. Silakan hubungi tim CV. Mustofa Jaya Teknik melalui kontak resmi atau formulir penawaran di halaman ini untuk konsultasi teknis maupun jadwal pengecekan unit Anda."
+            }
+        ];
 
-        const res = await fetch(gasUrl, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+        const NARRATION_SEGMENTS = SLIDES.map(function (s, idx) {
+            return {
+                title: s.title,
+                text: "Bagian " + (idx + 1) + ". " + s.title + ". " + s.body
+            };
         });
 
-        const data = await res.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || "Gagal menyimpan permintaan ke Google Sheets.");
+        function openAssetDb() {
+            return new Promise(function (resolve, reject) {
+                if (typeof indexedDB === "undefined") {
+                    reject(new Error("IndexedDB tidak didukung"));
+                    return;
+                }
+                const req = indexedDB.open("CVMustofaJayaTeknikMediaDB", 1);
+                req.onupgradeneeded = function (event) {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains("assets")) {
+                        db.createObjectStore("assets");
+                    }
+                };
+                req.onsuccess = function () { resolve(req.result); };
+                req.onerror = function () { reject(req.error); };
+            });
         }
 
-        if (alertBox) {
-          alertBox.className = "p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold";
-          alertBox.textContent = "Terima kasih! Permintaan penawaran Anda tercatat dengan Nomor Tiket: " + (data.ticketNo || "INQ-MJT") + ".";
-          alertBox.classList.remove("hidden");
+        async function idbGetItem(key) {
+            try {
+                const db = await openAssetDb();
+                return await new Promise(function (resolve) {
+                    const tx = db.transaction("assets", "readonly");
+                    const store = tx.objectStore("assets");
+                    const req = store.get(key);
+                    req.onsuccess = function () { resolve(req.result); };
+                    req.onerror = function () { resolve(undefined); };
+                });
+            } catch (e) {
+                return undefined;
+            }
         }
-        event.target.reset();
-        showToast("Permintaan penawaran berhasil dikirim.");
-      } catch (err) {
-        if (alertBox) {
-          alertBox.className = "p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold";
-          alertBox.textContent = "Info Pengiriman: " + (err && err.message ? err.message : String(err));
-          alertBox.classList.remove("hidden");
-        }
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Kirim Permintaan Penawaran";
-        }
-      }
-    }
-    window.submitInquiryForm = submitInquiryForm;
 
-    document.addEventListener("DOMContentLoaded", function () {
-      const yrEl = document.getElementById("footerYear");
-      if (yrEl) yrEl.textContent = String(new Date().getFullYear());
-      renderSopCards();
-      if (typeof lucide !== "undefined") {
-        lucide.createIcons();
-      }
-    });
-  </script>
+        async function idbSetItem(key, value) {
+            try {
+                const db = await openAssetDb();
+                await new Promise(function (resolve, reject) {
+                    const tx = db.transaction("assets", "readwrite");
+                    const store = tx.objectStore("assets");
+                    const req = store.put(value, key);
+                    req.onsuccess = function () { resolve(); };
+                    req.onerror = function () { reject(req.error); };
+                });
+            } catch (e) {
+                console.warn("Gagal menyimpan ke IndexedDB:", e);
+            }
+        }
+
+        function notifyUnsavedChanges(message) {
+            const toast = document.getElementById("storageStatusToast");
+            const textEl = document.getElementById("storageStatusText");
+            if (textEl && message) textEl.textContent = message;
+            if (toast) {
+                toast.classList.remove("hidden");
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(function () {
+                    toast.classList.add("hidden");
+                }, 6000);
+            }
+        }
+
+        function requireAdminAccess() {
+            if (!isAdminLoggedIn) {
+                openPortalModal();
+                return false;
+            }
+            return true;
+        }
+
+        function handleLogoSecretTap() {
+            logoSecretTapCount += 1;
+            clearTimeout(logoSecretTapTimer);
+            logoSecretTapTimer = setTimeout(function () {
+                logoSecretTapCount = 0;
+            }, 1800);
+            if (logoSecretTapCount >= 5) {
+                logoSecretTapCount = 0;
+                openPortalModal();
+            }
+        }
+
+        function handleBrandLogoButtonClick() {
+            if (isAdminLoggedIn) {
+                triggerHeaderLogoUpload();
+            } else {
+                handleLogoSecretTap();
+            }
+        }
+
+        function openPortalModal() {
+            const modal = document.getElementById("adminPortalModal");
+            const loginBox = document.getElementById("adminLoginBox");
+            const dashBox = document.getElementById("adminDashboardBox");
+            const errEl = document.getElementById("adminLoginError");
+            if (!modal) return;
+            if (errEl) errEl.classList.add("hidden");
+            if (isAdminLoggedIn) {
+                if (loginBox) loginBox.classList.add("hidden");
+                if (dashBox) dashBox.classList.remove("hidden");
+                populateGithubInputs();
+                populateAppsScriptInput();
+                renderGallery();
+            } else {
+                if (loginBox) loginBox.classList.remove("hidden");
+                if (dashBox) dashBox.classList.add("hidden");
+            }
+            modal.classList.remove("hidden");
+            if (typeof lucide !== "undefined") lucide.createIcons();
+        }
+
+        function closePortalModal() {
+            const modal = document.getElementById("adminPortalModal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function handleAdminLoginSubmit(event) {
+            event.preventDefault();
+            const pinInput = document.getElementById("adminPinInput");
+            const errEl = document.getElementById("adminLoginError");
+            const pin = pinInput ? pinInput.value.trim() : "";
+            if (pin === ADMIN_PIN) {
+                isAdminLoggedIn = true;
+                if (pinInput) pinInput.value = "";
+                if (errEl) errEl.classList.add("hidden");
+                applyRoleUI();
+                const loginBox = document.getElementById("adminLoginBox");
+                const dashBox = document.getElementById("adminDashboardBox");
+                if (loginBox) loginBox.classList.add("hidden");
+                if (dashBox) dashBox.classList.remove("hidden");
+                populateGithubInputs();
+                populateAppsScriptInput();
+                renderGallery();
+            } else if (errEl) {
+                errEl.classList.remove("hidden");
+            }
+        }
+
+        function logoutAdminSession() {
+            isAdminLoggedIn = false;
+            applyRoleUI();
+            closePortalModal();
+        }
+
+        function applyRoleUI() {
+            document.querySelectorAll(".admin-only").forEach(function (el) {
+                if (isAdminLoggedIn) {
+                    el.classList.remove("hidden");
+                    if (!el.classList.contains("flex") && !el.classList.contains("inline-flex")) {
+                        el.classList.add("inline-flex");
+                    }
+                } else {
+                    el.classList.add("hidden");
+                    el.classList.remove("inline-flex");
+                }
+            });
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        function compressImageFile(file, maxDim, quality) {
+            return new Promise(function (resolve) {
+                if (!file) {
+                    resolve("");
+                    return;
+                }
+                const limit = Number(maxDim) || 800;
+                const q = typeof quality === "number" ? quality : 0.75;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = new Image();
+                    img.onload = function () {
+                        let w = img.width || limit;
+                        let h = img.height || limit;
+                        if (w > limit || h > limit) {
+                            if (w >= h) {
+                                h = Math.round((h * limit) / w);
+                                w = limit;
+                            } else {
+                                w = Math.round((w * limit) / h);
+                                h = limit;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = Math.max(1, w);
+                        canvas.height = Math.max(1, h);
+                        const ctx = canvas.getContext("2d");
+                        if (!ctx) {
+                            resolve(e.target.result || "");
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        try {
+                            resolve(canvas.toDataURL("image/jpeg", q));
+                        } catch (err) {
+                            resolve(e.target.result || "");
+                        }
+                    };
+                    img.onerror = function () {
+                        resolve(e.target.result || "");
+                    };
+                    img.src = e.target.result || "";
+                };
+                reader.onerror = function () {
+                    resolve("");
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function normalizeGoogleDriveImageUrl(rawUrl) {
+            const trimmed = String(rawUrl || "").trim();
+            if (!trimmed) return "";
+            const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                return "https://lh3.googleusercontent.com/d/" + fileMatch[1];
+            }
+            const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1] && trimmed.indexOf("drive.google.com") !== -1) {
+                return "https://lh3.googleusercontent.com/d/" + idMatch[1];
+            }
+            return trimmed;
+        }
+
+        function getDefaultSlideIllustration(index) {
+            const colors = ["#f59e0b", "#0ea5e9", "#10b981", "#f97316", "#6366f1", "#eab308", "#14b8a6", "#f59e0b"];
+            const accent = colors[index % colors.length];
+            const rawTitle = (SLIDES[index] && SLIDES[index].title)
+                ? SLIDES[index].title
+                : (INDEX_ITEMS[index] ? INDEX_ITEMS[index].code : "Dokumentasi Pekerjaan");
+            const title = rawTitle.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            const badgeText = index < SLIDES.length
+                ? "CV. MUSTOFA JAYA TEKNIK • SLIDE " + (index + 1)
+                : "CV. MUSTOFA JAYA TEKNIK • DOKUMENTASI";
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">' +
+                '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#060d1a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>' +
+                '<rect width="960" height="540" fill="url(#g)"/>' +
+                '<circle cx="810" cy="110" r="140" fill="' + accent + '" opacity="0.14"/>' +
+                '<rect x="64" y="64" width="832" height="412" rx="28" fill="none" stroke="#334155" stroke-width="2"/>' +
+                '<text x="104" y="140" fill="' + accent + '" font-family="Arial,sans-serif" font-size="20" font-weight="bold">' + badgeText + '</text>' +
+                '<text x="104" y="215" fill="#ffffff" font-family="Arial,sans-serif" font-size="34" font-weight="bold">' + title.slice(0, 44) + '</text>' +
+                '<text x="104" y="270" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="21">Jasa Rewinding, Elektromotor, Generator, Welding, Pompa &amp; Trafo</text>' +
+                '</svg>';
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function getDefaultHeroIllustration() {
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">' +
+                '<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#060d1a"/><stop offset="60%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>' +
+                '<rect width="960" height="600" fill="url(#hg)"/>' +
+                '<circle cx="780" cy="140" r="170" fill="#f59e0b" opacity="0.14"/>' +
+                '<circle cx="190" cy="480" r="150" fill="#0ea5e9" opacity="0.12"/>' +
+                '<rect x="56" y="56" width="848" height="488" rx="32" fill="none" stroke="#334155" stroke-width="2"/>' +
+                '<rect x="96" y="100" width="230" height="36" rx="18" fill="#f59e0b" opacity="0.18"/>' +
+                '<text x="118" y="124" fill="#fbbf24" font-family="Arial,sans-serif" font-size="16" font-weight="bold">CV. MUSTOFA JAYA TEKNIK</text>' +
+                '<text x="96" y="205" fill="#ffffff" font-family="Arial,sans-serif" font-size="40" font-weight="bold">Rewinding, Elektromotor,</text>' +
+                '<text x="96" y="255" fill="#fbbf24" font-family="Arial,sans-serif" font-size="40" font-weight="bold">Generator &amp; Trafo Industri</text>' +
+                '<text x="96" y="315" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="22">Welding Machine • Submersible Pump • Purifikasi &amp; Packing Trafo</text>' +
+                '<rect x="96" y="365" width="768" height="120" rx="20" fill="#0f172a" stroke="#334155"/>' +
+                '<text x="132" y="415" fill="#fbbf24" font-family="Arial,sans-serif" font-size="28" font-weight="bold">13 Tahap SOP</text>' +
+                '<text x="132" y="450" fill="#94a3b8" font-family="Arial,sans-serif" font-size="17">Presisi &amp; Terukur</text>' +
+                '<text x="395" y="415" fill="#38bdf8" font-family="Arial,sans-serif" font-size="28" font-weight="bold">110°C Oven</text>' +
+                '<text x="395" y="450" fill="#94a3b8" font-family="Arial,sans-serif" font-size="17">Pengeringan Terkontrol</text>' +
+                '<text x="655" y="415" fill="#34d399" font-family="Arial,sans-serif" font-size="28" font-weight="bold">28+ Mitra</text>' +
+                '<text x="655" y="450" fill="#94a3b8" font-family="Arial,sans-serif" font-size="17">Sektor Industri</text>' +
+                '</svg>';
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function getDefaultServiceIllustration(index) {
+            const labels = [
+                { tag: "LAYANAN 01", title: "Jasa Rewinding & Elektromotor", sub: "Stator, Rotor & Dinamo Industri", accent: "#f59e0b" },
+                { tag: "LAYANAN 02", title: "Generator AC / DC", sub: "Rewinding, Servis & Perawatan", accent: "#0ea5e9" },
+                { tag: "LAYANAN 03", title: "Welding Machine", sub: "Perbaikan Mesin Las Industri", accent: "#f97316" },
+                { tag: "LAYANAN 04", title: "Submersible Pump", sub: "Pompa Celup & Sumur Industri", accent: "#06b6d4" },
+                { tag: "LAYANAN 05", title: "Purifikasi Trafo", sub: "Pemurnian Oli & Isolasi Trafo", accent: "#10b981" },
+                { tag: "LAYANAN 06", title: "Packing Fullset Trafo", sub: "Penggantian Gasket & Cegah Bocor", accent: "#eab308" }
+            ];
+            const item = labels[index % labels.length];
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">' +
+                '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>' +
+                '<rect width="720" height="400" fill="url(#sg)"/>' +
+                '<circle cx="620" cy="85" r="110" fill="' + item.accent + '" opacity="0.16"/>' +
+                '<rect x="36" y="36" width="648" height="328" rx="24" fill="none" stroke="#334155" stroke-width="2"/>' +
+                '<text x="68" y="88" fill="' + item.accent + '" font-family="Arial,sans-serif" font-size="16" font-weight="bold">' + item.tag + ' • CV. MUSTOFA JAYA TEKNIK</text>' +
+                '<text x="68" y="165" fill="#ffffff" font-family="Arial,sans-serif" font-size="32" font-weight="bold">' + item.title + '</text>' +
+                '<text x="68" y="215" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="20">' + item.sub + '</text>' +
+                '</svg>';
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function getSlideImages() {
+            const list = Array.isArray(memoryAssetStore.slideImages) ? memoryAssetStore.slideImages : [];
+            return SLIDES.map(function (_, idx) {
+                return list[idx] || getDefaultSlideIllustration(idx);
+            });
+        }
+
+        function getServiceImages() {
+            const list = Array.isArray(memoryAssetStore.serviceImages) ? memoryAssetStore.serviceImages : [];
+            return SERVICE_ITEMS.map(function (_, idx) {
+                return list[idx] || getDefaultServiceIllustration(idx);
+            });
+        }
+
+        function getGalleryItems() {
+            return Array.isArray(memoryAssetStore.gallery) ? memoryAssetStore.gallery : [];
+        }
+
+        async function saveLogoAsset(dataUrl) {
+            memoryAssetStore.logo = dataUrl;
+            await idbSetItem(STORAGE_KEYS.LOGO, dataUrl);
+            renderLogo();
+            notifyUnsavedChanges("Logo diperbarui. Klik 'Publish ke GitHub' atau 'Unduh HTML' agar permanen.");
+        }
+
+        async function saveHeroPhotoAsset(dataUrl) {
+            memoryAssetStore.heroPhoto = dataUrl;
+            await idbSetItem(STORAGE_KEYS.HERO_PHOTO, dataUrl);
+            renderHeroPhoto();
+            notifyUnsavedChanges("Foto profil utama diperbarui. Klik 'Publish ke GitHub' atau 'Unduh HTML' agar permanen.");
+        }
+
+        async function saveSlideImageById(index, dataUrl) {
+            const list = getSlideImages().slice();
+            list[index] = dataUrl;
+            memoryAssetStore.slideImages = list;
+            await idbSetItem(STORAGE_KEYS.SLIDES, list);
+            renderIndexAndSOP();
+            updateCalloutSlidePreview();
+            if (currentSlideIndex === index) {
+                const modalImg = document.getElementById("modalSlideImg");
+                if (modalImg) modalImg.src = dataUrl;
+            }
+            notifyUnsavedChanges("Gambar slide/indeks " + (index + 1) + " tersimpan. Klik 'Publish ke GitHub' atau 'Unduh HTML' agar permanen.");
+        }
+
+        async function saveServiceImageById(index, dataUrl) {
+            const list = getServiceImages().slice();
+            list[index] = dataUrl;
+            memoryAssetStore.serviceImages = list;
+            await idbSetItem(STORAGE_KEYS.SERVICES, list);
+            renderServicesGrid();
+            notifyUnsavedChanges("Foto layanan diperbarui. Klik 'Publish ke GitHub' atau 'Unduh HTML' agar permanen.");
+        }
+
+        function triggerHeaderLogoUpload() {
+            if (!requireAdminAccess()) return;
+            const inp = document.getElementById("headerLogoInput");
+            if (inp) inp.click();
+        }
+
+        async function handleHeaderLogoUpload(event) {
+            if (!requireAdminAccess()) return;
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file, 360, 0.8);
+            await saveLogoAsset(dataUrl);
+            event.target.value = "";
+        }
+
+        function triggerHeroPhotoUpload() {
+            if (!requireAdminAccess()) return;
+            const inp = document.getElementById("heroPhotoInput");
+            if (inp) inp.click();
+        }
+
+        async function handleHeroPhotoUpload(event) {
+            if (!requireAdminAccess()) return;
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file, 900, 0.75);
+            await saveHeroPhotoAsset(dataUrl);
+            event.target.value = "";
+        }
+
+        function triggerSlideImageUpload() {
+            if (!requireAdminAccess()) return;
+            const inp = document.getElementById("slideImageInput");
+            if (inp) inp.click();
+        }
+
+        async function handleSlideImageUpload(event) {
+            if (!requireAdminAccess()) return;
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file, 900, 0.75);
+            await saveSlideImageById(currentSlideIndex, dataUrl);
+            event.target.value = "";
+        }
+
+        function triggerIndexCardImageUpload(index) {
+            if (!requireAdminAccess()) return;
+            activeIndexCardTarget = Number(index) || 0;
+            const inp = document.getElementById("indexCardImageInput");
+            if (inp) inp.click();
+        }
+
+        async function handleIndexCardImageUpload(event) {
+            if (!requireAdminAccess()) return;
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file, 720, 0.72);
+            await saveSlideImageById(activeIndexCardTarget, dataUrl);
+            event.target.value = "";
+        }
+
+        function triggerServiceCardImageUpload(index) {
+            if (!requireAdminAccess()) return;
+            activeServiceCardTarget = Number(index) || 0;
+            const inp = document.getElementById("serviceCardImageInput");
+            if (inp) inp.click();
+        }
+
+        async function handleServiceCardImageUpload(event) {
+            if (!requireAdminAccess()) return;
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file, 720, 0.72);
+            await saveServiceImageById(activeServiceCardTarget, dataUrl);
+            event.target.value = "";
+        }
+
+        async function handleGalleryPhotosUpload(event) {
+            if (!requireAdminAccess()) return;
+            const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+            if (!files.length) return;
+            const list = getGalleryItems().slice();
+            for (let i = 0; i < files.length; i++) {
+                const compressed = await compressImageFile(files[i], 760, 0.72);
+                list.push(compressed);
+            }
+            memoryAssetStore.gallery = list;
+            await idbSetItem(STORAGE_KEYS.GALLERY, list);
+            renderGallery();
+            event.target.value = "";
+        }
+
+        async function deleteGalleryItem(index) {
+            if (!requireAdminAccess()) return;
+            const list = getGalleryItems().slice();
+            if (index >= 0 && index < list.length) {
+                list.splice(index, 1);
+                memoryAssetStore.gallery = list;
+                await idbSetItem(STORAGE_KEYS.GALLERY, list);
+                renderGallery();
+            }
+        }
+        window.deleteGalleryItem = deleteGalleryItem;
+
+        async function applyGoogleDriveImageUrl() {
+            if (!requireAdminAccess()) return;
+            const selectEl = document.getElementById("gdriveTargetSelect");
+            const inputEl = document.getElementById("gdriveImageLinkInput");
+            const feedback = document.getElementById("gdriveImageFeedback");
+            const target = selectEl ? selectEl.value : "";
+            const rawVal = inputEl ? inputEl.value.trim() : "";
+            const directUrl = normalizeGoogleDriveImageUrl(rawVal);
+            if (!directUrl) {
+                if (feedback) {
+                    feedback.textContent = "Silakan tempel tautan Google Drive atau URL gambar terlebih dahulu.";
+                    feedback.className = "text-xs font-semibold text-rose-600 block";
+                }
+                return;
+            }
+            if (target === "logo") {
+                await saveLogoAsset(directUrl);
+            } else if (target === "hero") {
+                await saveHeroPhotoAsset(directUrl);
+            } else if (target && target.indexOf("slide-") === 0) {
+                const slideIdx = Number(target.replace("slide-", "")) || 0;
+                await saveSlideImageById(slideIdx, directUrl);
+            } else if (target && target.indexOf("service-") === 0) {
+                const srvIdx = Number(target.replace("service-", "")) || 0;
+                await saveServiceImageById(srvIdx, directUrl);
+            }
+            if (feedback) {
+                feedback.textContent = "Tautan gambar berhasil dipasang ke target (" + target + "). Jika gambar belum muncul, pastikan izin file di Google Drive sudah 'Siapa saja yang memiliki link'.";
+                feedback.className = "text-xs font-semibold text-emerald-700 block";
+            }
+        }
+
+        function renderLogo() {
+            const img = document.getElementById("brandLogoImg");
+            const fallback = document.getElementById("brandLogoFallbackIcon");
+            const src = memoryAssetStore.logo || "";
+            if (img && fallback) {
+                if (src) {
+                    img.onerror = function () {
+                        img.classList.add("hidden");
+                        fallback.classList.remove("hidden");
+                    };
+                    img.src = src;
+                    img.classList.remove("hidden");
+                    fallback.classList.add("hidden");
+                } else {
+                    img.removeAttribute("src");
+                    img.classList.add("hidden");
+                    fallback.classList.remove("hidden");
+                }
+            }
+        }
+
+        function renderHeroPhoto() {
+            const heroImg = document.getElementById("heroProfileImg");
+            if (!heroImg) return;
+            const slides = getSlideImages();
+            const fallbackSrc = slides[currentSlideIndex] || getDefaultHeroIllustration();
+            const targetSrc = memoryAssetStore.heroPhoto || getDefaultHeroIllustration() || fallbackSrc;
+            heroImg.onerror = function () {
+                heroImg.onerror = null;
+                heroImg.src = getDefaultHeroIllustration();
+            };
+            heroImg.src = targetSrc;
+            updateHeroSlideBar();
+            updateCalloutSlidePreview();
+        }
+
+        function updateHeroSlideBar() {
+            const counter = document.getElementById("heroSlideCounter");
+            const caption = document.getElementById("heroSlideCaption");
+            const s = SLIDES[currentSlideIndex] || SLIDES[0];
+            if (counter) counter.textContent = "Slide " + (currentSlideIndex + 1) + " / " + SLIDES.length;
+            if (caption) caption.textContent = s.caption;
+        }
+
+        function updateCalloutSlidePreview() {
+            const thumb = document.getElementById("calloutActiveSlideThumb");
+            const title = document.getElementById("calloutActiveSlideTitle");
+            const desc = document.getElementById("calloutActiveSlideDesc");
+            const slides = getSlideImages();
+            const s = SLIDES[currentSlideIndex] || SLIDES[0];
+            if (thumb) thumb.src = slides[currentSlideIndex] || getDefaultSlideIllustration(0);
+            if (title) title.textContent = "Slide " + (currentSlideIndex + 1) + ": " + s.title;
+            if (desc) desc.textContent = s.caption;
+        }
+
+        function prevHeroSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + SLIDES.length) % SLIDES.length;
+            renderHeroPhoto();
+        }
+
+        function nextHeroSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % SLIDES.length;
+            renderHeroPhoto();
+        }
+
+        function renderIndexAndSOP() {
+            const grid = document.getElementById("indexCardsGrid");
+            const slideImgs = getSlideImages();
+            if (grid) {
+                grid.innerHTML = INDEX_ITEMS.map(function (item) {
+                    const imgSrc = slideImgs[item.id] || getDefaultSlideIllustration(item.id);
+                    const safeSrc = String(imgSrc).replace(/"/g, "&quot;");
+                    const clickAction = typeof item.slideIdx === "number"
+                        ? 'onclick="openSlideModal(' + item.slideIdx + ', true)"'
+                        : 'onclick="window.location.hash=\'' + item.href + '\'"';
+                    return (
+                        '<div class="sop-card bg-white rounded-2xl border border-slate-200/90 p-4 flex flex-col justify-between gap-3">' +
+                            '<div class="space-y-3 cursor-pointer" ' + clickAction + '>' +
+                                '<div class="relative rounded-xl overflow-hidden bg-slate-950 aspect-[16/10] border border-slate-200">' +
+                                    '<img src="' + safeSrc + '" alt="' + item.code + '" class="w-full h-full object-cover">' +
+                                    '<button type="button" onclick="event.stopPropagation(); triggerIndexCardImageUpload(' + item.id + ');" class="admin-only hidden absolute bottom-2 right-2 z-10 px-2.5 py-1 rounded-lg bg-slate-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 text-[11px] font-bold cursor-pointer items-center gap-1">' +
+                                        '<i data-lucide="camera" class="w-3 h-3"></i>' +
+                                        '<span>Foto</span>' +
+                                    '</button>' +
+                                '</div>' +
+                                '<div>' +
+                                    '<h3 class="font-display font-bold text-sm sm:text-base text-slate-900">' + item.code + '</h3>' +
+                                    '<p class="text-xs text-slate-600 mt-1 leading-relaxed">' + item.title + '</p>' +
+                                '</div>' +
+                            '</div>' +
+                            '<button type="button" onclick="event.stopPropagation(); triggerIndexCardImageUpload(' + item.id + ');" class="admin-only hidden w-full py-1.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 border border-amber-400/50 text-xs font-bold cursor-pointer items-center justify-center gap-1.5">' +
+                                '<i data-lucide="upload" class="w-3.5 h-3.5"></i>' +
+                                '<span>Upload Foto Kartu</span>' +
+                            '</button>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            const sopGrid = document.getElementById("sopStepsGrid");
+            if (sopGrid) {
+                sopGrid.innerHTML = SOP_STEPS.map(function (stepText, idx) {
+                    const num = String(idx + 1).padStart(2, "0");
+                    return (
+                        '<div class="sop-card p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col gap-2.5">' +
+                            '<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/15 text-amber-700 font-display font-extrabold text-xs">' + num + '</span>' +
+                            '<p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">' + stepText + '</p>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+            applyRoleUI();
+        }
+
+        function renderServicesGrid() {
+            const grid = document.getElementById("servicesGrid");
+            if (!grid) return;
+            const serviceImgs = getServiceImages();
+            grid.innerHTML = SERVICE_ITEMS.map(function (srv, idx) {
+                const imgSrc = serviceImgs[idx] || getDefaultServiceIllustration(idx);
+                const fallbackSrc = getDefaultServiceIllustration(idx).replace(/"/g, "&quot;");
+                const safeSrc = String(imgSrc).replace(/"/g, "&quot;");
+                return (
+                    '<div class="sop-card bg-white rounded-3xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4">' +
+                        '<div class="space-y-3.5">' +
+                            '<div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-200/80 h-44 flex items-center justify-center">' +
+                                '<img src="' + safeSrc + '" alt="' + srv.title + '" onerror="this.onerror=null;this.src=\'' + fallbackSrc + '\';" class="w-full h-full object-cover">' +
+                                '<button type="button" onclick="triggerServiceCardImageUpload(' + idx + ')" class="admin-only hidden absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-slate-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 text-xs font-bold cursor-pointer items-center gap-1.5">' +
+                                    '<i data-lucide="upload" class="w-3.5 h-3.5"></i>' +
+                                    '<span>Upload Gambar</span>' +
+                                '</button>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-2.5">' +
+                                '<div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">' +
+                                    '<i data-lucide="' + srv.icon + '" class="w-4 h-4"></i>' +
+                                '</div>' +
+                                '<h3 class="font-display font-bold text-base sm:text-lg text-slate-900">' + srv.title + '</h3>' +
+                            '</div>' +
+                            '<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">' + srv.desc + '</p>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join("");
+            applyRoleUI();
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("uploadedGalleryGrid");
+            if (!grid) return;
+            const items = getGalleryItems();
+            if (!items.length) {
+                grid.innerHTML = '<div class="col-span-full p-6 rounded-2xl bg-white border border-dashed border-slate-300 text-center text-xs text-slate-500">Belum ada foto dokumentasi pekerjaan yang diunggah.</div>';
+                return;
+            }
+            grid.innerHTML = items.map(function (src, idx) {
+                const safeSrc = String(src || "").replace(/"/g, "&quot;");
+                return (
+                    '<div class="relative group rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 h-36">' +
+                        '<img src="' + safeSrc + '" alt="Dokumentasi ' + (idx + 1) + '" class="w-full h-full object-cover">' +
+                        '<button type="button" onclick="if (typeof window.deleteGalleryItem === \'function\') { window.deleteGalleryItem(' + idx + '); }" class="admin-only hidden absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold shadow cursor-pointer">Hapus</button>' +
+                    '</div>'
+                );
+            }).join("");
+            applyRoleUI();
+        }
+        window.renderGallery = renderGallery;
+
+        function clearSlideAutoTimer() {
+            if (slideAutoAdvanceTimer) {
+                clearTimeout(slideAutoAdvanceTimer);
+                slideAutoAdvanceTimer = null;
+            }
+        }
+
+        function playGentleChime() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtxInstance) {
+                    audioCtxInstance = new AudioContextClass();
+                }
+                if (audioCtxInstance.state === "suspended") {
+                    audioCtxInstance.resume();
+                }
+                const osc = audioCtxInstance.createOscillator();
+                const gain = audioCtxInstance.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(660, audioCtxInstance.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtxInstance.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.05, audioCtxInstance.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtxInstance.currentTime + 0.18);
+                osc.connect(gain);
+                gain.connect(audioCtxInstance.destination);
+                osc.start();
+                osc.stop(audioCtxInstance.currentTime + 0.19);
+            } catch (e) {
+                // Abaikan jika browser membatasi Web Audio API
+            }
+        }
+
+        function startSlideShowFromCard() {
+            openSlideModal(currentSlideIndex, true);
+        }
+
+        function stopSlideShowFromCard() {
+            isSlideModalAutoPlay = false;
+            stopNarration();
+        }
+
+        function openSlideModal(index, autoStart) {
+            currentSlideIndex = Math.max(0, Math.min(SLIDES.length - 1, Number(index) || 0));
+            const modal = document.getElementById("slidePresentationModal");
+            if (modal) modal.classList.remove("hidden");
+            renderSlideModalContent();
+            if (autoStart) {
+                startModalSlideNarration(currentSlideIndex);
+            }
+        }
+        window.openSlideModal = openSlideModal;
+
+        function closeSlideModal() {
+            isSlideModalAutoPlay = false;
+            clearSlideAutoTimer();
+            stopNarration();
+            const modal = document.getElementById("slidePresentationModal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function renderSlideModalContent() {
+            const s = SLIDES[currentSlideIndex] || SLIDES[0];
+            const imgs = getSlideImages();
+            const badge = document.getElementById("modalSlideBadge");
+            const title = document.getElementById("modalSlideTitle");
+            const img = document.getElementById("modalSlideImg");
+            const body = document.getElementById("modalSlideBody");
+            const dots = document.getElementById("modalSlideDots");
+
+            if (badge) badge.textContent = "Slide " + (currentSlideIndex + 1) + " dari " + SLIDES.length;
+            if (title) title.textContent = s.title;
+            if (img) img.src = imgs[currentSlideIndex] || getDefaultSlideIllustration(currentSlideIndex);
+            if (body) body.textContent = s.body;
+
+            if (dots) {
+                dots.innerHTML = SLIDES.map(function (_, i) {
+                    const activeClass = i === currentSlideIndex ? "w-6 bg-amber-400" : "w-2 bg-slate-700 hover:bg-slate-600";
+                    return '<button type="button" onclick="openSlideModal(' + i + ')" class="h-2 rounded-full transition-all cursor-pointer ' + activeClass + '" aria-label="Ke Slide ' + (i + 1) + '"></button>';
+                }).join("");
+            }
+            updateHeroSlideBar();
+            updateCalloutSlidePreview();
+            updateNarrationUI();
+            applyRoleUI();
+        }
+
+        function prevModalSlide() {
+            clearSlideAutoTimer();
+            currentSlideIndex = (currentSlideIndex - 1 + SLIDES.length) % SLIDES.length;
+            renderSlideModalContent();
+            if (isSlideModalAutoPlay) {
+                startModalSlideNarration(currentSlideIndex);
+            }
+        }
+
+        function nextModalSlide() {
+            clearSlideAutoTimer();
+            currentSlideIndex = (currentSlideIndex + 1) % SLIDES.length;
+            renderSlideModalContent();
+            if (isSlideModalAutoPlay) {
+                startModalSlideNarration(currentSlideIndex);
+            }
+        }
+
+        function updateNarrationUI() {
+            const eq = document.getElementById("narrationEq");
+            const titleEl = document.getElementById("narrationTitle");
+            const subEl = document.getElementById("narrationSubtitle");
+            const btnLabel = document.getElementById("narrationBtnLabel");
+            const floatLabel = document.getElementById("floatingPlayLabel");
+            const modalBtnText = document.getElementById("modalNarrationBtnText");
+            const modalBtn = document.getElementById("modalNarrationBtn");
+            const seg = NARRATION_SEGMENTS[currentNarrationIndex] || NARRATION_SEGMENTS[0];
+
+            const activeNow = isNarrationPlaying || isSlideModalAutoPlay;
+
+            if (eq) {
+                if (activeNow) eq.classList.add("eq-playing");
+                else eq.classList.remove("eq-playing");
+            }
+            if (titleEl && seg) titleEl.textContent = seg.title;
+            if (subEl && seg) {
+                subEl.textContent = isSlideModalAutoPlay
+                    ? "Auto-Slide & Suara aktif (Slide " + (currentSlideIndex + 1) + "/" + SLIDES.length + ")"
+                    : (isNarrationPlaying ? "Sedang membacakan narasi..." : seg.text);
+            }
+            if (btnLabel) btnLabel.textContent = isNarrationPlaying ? "Jeda Narasi" : "Putar Profil Bersuara";
+            if (floatLabel) floatLabel.textContent = isNarrationPlaying ? "Jeda" : "Putar";
+
+            if (modalBtnText) {
+                modalBtnText.textContent = isSlideModalAutoPlay ? "Hentikan Suara" : "Suara Slide";
+            }
+            if (modalBtn) {
+                if (isSlideModalAutoPlay) {
+                    modalBtn.classList.remove("bg-amber-500/15", "text-amber-300", "border-amber-400/40");
+                    modalBtn.classList.add("bg-amber-500", "text-slate-950", "border-amber-400");
+                } else {
+                    modalBtn.classList.remove("bg-amber-500", "text-slate-950");
+                    modalBtn.classList.add("bg-amber-500/15", "text-amber-300", "border-amber-400/40");
+                }
+            }
+        }
+
+        function scheduleNextModalSlide(segText, isModalMode) {
+            clearSlideAutoTimer();
+            const wordCount = String(segText || "").trim().split(/\s+/).filter(Boolean).length;
+            const fallbackMs = Math.max(8000, wordCount * 520 + 2500);
+
+            slideAutoAdvanceTimer = setTimeout(function () {
+                if (!isNarrationPlaying && !isSlideModalAutoPlay) return;
+                if (isModalMode && isSlideModalAutoPlay) {
+                    if (currentSlideIndex < SLIDES.length - 1) {
+                        currentSlideIndex += 1;
+                        renderSlideModalContent();
+                        startModalSlideNarration(currentSlideIndex);
+                    } else {
+                        isSlideModalAutoPlay = false;
+                        isNarrationPlaying = false;
+                        updateNarrationUI();
+                    }
+                } else if (!isModalMode && isNarrationPlaying) {
+                    if (currentNarrationIndex < NARRATION_SEGMENTS.length - 1) {
+                        currentNarrationIndex += 1;
+                        speakCurrentSegment();
+                    } else {
+                        isNarrationPlaying = false;
+                        updateNarrationUI();
+                    }
+                }
+            }, fallbackMs);
+        }
+
+        function startModalSlideNarration(slideIdx) {
+            clearSlideAutoTimer();
+            currentSlideIndex = Math.max(0, Math.min(SLIDES.length - 1, Number(slideIdx) || 0));
+            currentNarrationIndex = currentSlideIndex;
+            const seg = NARRATION_SEGMENTS[currentNarrationIndex] || NARRATION_SEGMENTS[0];
+            isSlideModalAutoPlay = true;
+            isNarrationPlaying = true;
+            playGentleChime();
+            updateNarrationUI();
+
+            if (typeof window.speechSynthesis === "undefined") {
+                scheduleNextModalSlide(seg.text, true);
+                return;
+            }
+
+            try {
+                window.speechSynthesis.cancel();
+                const voices = typeof window.speechSynthesis.getVoices === "function" ? window.speechSynthesis.getVoices() : [];
+                const idVoice = voices.find(function (v) {
+                    return v && typeof v.lang === "string" && v.lang.toLowerCase().indexOf("id") === 0;
+                });
+
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = idVoice ? idVoice.lang : "id-ID";
+                if (idVoice) utter.voice = idVoice;
+                utter.rate = 0.96;
+
+                let finished = false;
+                let speechStarted = false;
+
+                const advanceSlide = function () {
+                    if (finished) return;
+                    finished = true;
+                    clearSlideAutoTimer();
+                    if (!isSlideModalAutoPlay) return;
+                    slideAutoAdvanceTimer = setTimeout(function () {
+                        if (!isSlideModalAutoPlay) return;
+                        if (currentSlideIndex < SLIDES.length - 1) {
+                            currentSlideIndex += 1;
+                            renderSlideModalContent();
+                            startModalSlideNarration(currentSlideIndex);
+                        } else {
+                            isSlideModalAutoPlay = false;
+                            isNarrationPlaying = false;
+                            updateNarrationUI();
+                        }
+                    }, 1200);
+                };
+
+                utter.onstart = function () {
+                    speechStarted = true;
+                    clearSlideAutoTimer();
+                };
+                utter.onend = advanceSlide;
+                utter.onerror = function () {
+                    clearSlideAutoTimer();
+                    if (!speechStarted) {
+                        scheduleNextModalSlide(seg.text, true);
+                    } else {
+                        advanceSlide();
+                    }
+                };
+
+                window.speechSynthesis.speak(utter);
+                setTimeout(function () {
+                    if (!speechStarted && !finished && isSlideModalAutoPlay) {
+                        scheduleNextModalSlide(seg.text, true);
+                    }
+                }, 1500);
+            } catch (err) {
+                scheduleNextModalSlide(seg.text, true);
+            }
+        }
+
+        function speakCurrentSegment() {
+            clearSlideAutoTimer();
+            const seg = NARRATION_SEGMENTS[currentNarrationIndex] || NARRATION_SEGMENTS[0];
+            isNarrationPlaying = true;
+            playGentleChime();
+            updateNarrationUI();
+
+            if (typeof window.speechSynthesis === "undefined") {
+                scheduleNextModalSlide(seg.text, false);
+                return;
+            }
+
+            try {
+                window.speechSynthesis.cancel();
+                const voices = typeof window.speechSynthesis.getVoices === "function" ? window.speechSynthesis.getVoices() : [];
+                const idVoice = voices.find(function (v) {
+                    return v && typeof v.lang === "string" && v.lang.toLowerCase().indexOf("id") === 0;
+                });
+
+                const utter = new SpeechSynthesisUtterance(seg.text);
+                utter.lang = idVoice ? idVoice.lang : "id-ID";
+                if (idVoice) utter.voice = idVoice;
+                utter.rate = 0.96;
+
+                let finished = false;
+                let speechStarted = false;
+
+                const advanceSegment = function () {
+                    if (finished) return;
+                    finished = true;
+                    clearSlideAutoTimer();
+                    if (!isNarrationPlaying) return;
+                    slideAutoAdvanceTimer = setTimeout(function () {
+                        if (!isNarrationPlaying) return;
+                        if (currentNarrationIndex < NARRATION_SEGMENTS.length - 1) {
+                            currentNarrationIndex += 1;
+                            speakCurrentSegment();
+                        } else {
+                            isNarrationPlaying = false;
+                            updateNarrationUI();
+                        }
+                    }, 1200);
+                };
+
+                utter.onstart = function () {
+                    speechStarted = true;
+                    clearSlideAutoTimer();
+                };
+                utter.onend = advanceSegment;
+                utter.onerror = function () {
+                    clearSlideAutoTimer();
+                    if (!speechStarted) {
+                        scheduleNextModalSlide(seg.text, false);
+                    } else {
+                        advanceSegment();
+                    }
+                };
+
+                window.speechSynthesis.speak(utter);
+                setTimeout(function () {
+                    if (!speechStarted && !finished && isNarrationPlaying) {
+                        scheduleNextModalSlide(seg.text, false);
+                    }
+                }, 1500);
+            } catch (err) {
+                scheduleNextModalSlide(seg.text, false);
+            }
+        }
+
+        function toggleProfileNarration() {
+            if (isNarrationPlaying) {
+                stopNarration();
+            } else {
+                speakCurrentSegment();
+            }
+        }
+
+        function toggleSlideNarration() {
+            if (isSlideModalAutoPlay) {
+                isSlideModalAutoPlay = false;
+                stopNarration();
+            } else {
+                startModalSlideNarration(currentSlideIndex);
+            }
+        }
+
+        function prevNarrationSegment() {
+            currentNarrationIndex = (currentNarrationIndex - 1 + NARRATION_SEGMENTS.length) % NARRATION_SEGMENTS.length;
+            speakCurrentSegment();
+        }
+
+        function nextNarrationSegment() {
+            currentNarrationIndex = (currentNarrationIndex + 1) % NARRATION_SEGMENTS.length;
+            speakCurrentSegment();
+        }
+
+        function stopNarration() {
+            clearSlideAutoTimer();
+            isSlideModalAutoPlay = false;
+            isNarrationPlaying = false;
+            if (typeof window.speechSynthesis !== "undefined") {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {
+                    // Abaikan error cancel
+                }
+            }
+            updateNarrationUI();
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById("mobileNavDrawer");
+            if (drawer) drawer.classList.toggle("hidden");
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById("mobileNavDrawer");
+            if (drawer) drawer.classList.add("hidden");
+        }
+
+        function handleQuoteFormSubmit(event) {
+            event.preventDefault();
+            const nameVal = (document.getElementById("quoteName") || {}).value || "";
+            const serviceVal = (document.getElementById("quoteService") || {}).value || "";
+            const feedback = document.getElementById("quoteFormFeedback");
+            if (feedback) {
+                feedback.textContent = "Terima kasih, " + nameVal + ". Permintaan informasi/penawaran untuk layanan \"" + serviceVal + "\" telah tercatat. Silakan hubungi kontak resmi kami untuk respon cepat.";
+                feedback.classList.remove("hidden");
+            }
+            event.target.reset();
+        }
+
+        function getGithubConfig() {
+            const ownerInput = document.getElementById("ghOwnerInput");
+            const repoInput = document.getElementById("ghRepoInput");
+            const branchInput = document.getElementById("ghBranchInput");
+            const pathInput = document.getElementById("ghPathInput");
+            const tokenInput = document.getElementById("ghTokenInput");
+            const stored = memoryAssetStore.github || {};
+            return {
+                owner: (ownerInput && ownerInput.value.trim()) || stored.owner || "cvmustofaj-collab",
+                repo: (repoInput && repoInput.value.trim()) || stored.repo || "Company-profile",
+                branch: (branchInput && branchInput.value.trim()) || stored.branch || "main",
+                path: (pathInput && pathInput.value.trim()) || stored.path || "index.html",
+                token: (tokenInput && tokenInput.value.trim()) || stored.token || ""
+            };
+        }
+
+        function populateGithubInputs() {
+            const cfg = memoryAssetStore.github || {};
+            const ownerInput = document.getElementById("ghOwnerInput");
+            const repoInput = document.getElementById("ghRepoInput");
+            const branchInput = document.getElementById("ghBranchInput");
+            const pathInput = document.getElementById("ghPathInput");
+            const tokenInput = document.getElementById("ghTokenInput");
+            if (ownerInput) ownerInput.value = cfg.owner || "cvmustofaj-collab";
+            if (repoInput) repoInput.value = cfg.repo || "Company-profile";
+            if (branchInput) branchInput.value = cfg.branch || "main";
+            if (pathInput) pathInput.value = cfg.path || "index.html";
+            if (tokenInput && cfg.token) tokenInput.value = cfg.token;
+        }
+
+        function getAppsScriptUrl() {
+            const inp = document.getElementById("appsScriptUrlInput");
+            let val = (inp && inp.value.trim()) || memoryAssetStore.appsScriptUrl || "";
+            if (val && val.indexOf("/dev") !== -1) {
+                val = val.replace(/\/dev(\?.*)?$/, "/exec");
+                if (inp) inp.value = val;
+            }
+            return val;
+        }
+
+        function populateAppsScriptInput() {
+            const inp = document.getElementById("appsScriptUrlInput");
+            if (inp && memoryAssetStore.appsScriptUrl) {
+                inp.value = memoryAssetStore.appsScriptUrl;
+            }
+        }
+
+        async function testAppsScriptConnection() {
+            const statusEl = document.getElementById("appsScriptSyncStatus");
+            const url = getAppsScriptUrl();
+            if (!url) {
+                if (statusEl) {
+                    statusEl.textContent = "Tempelkan URL Web App Google Apps Script (.../exec) terlebih dahulu.";
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+                return;
+            }
+            if (url.indexOf("script.google.com/macros/s/") === -1 || url.indexOf("/exec") === -1) {
+                if (statusEl) {
+                    statusEl.textContent = "Format URL belum sesuai. Pastikan salin Web App URL dari menu Deploy -> Manage deployments yang berakhiran /exec.";
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+                return;
+            }
+            memoryAssetStore.appsScriptUrl = url;
+            await idbSetItem(STORAGE_KEYS.APPS_SCRIPT_URL, url);
+            try {
+                if (statusEl) {
+                    statusEl.textContent = "Menguji koneksi ke Google Apps Script...";
+                    statusEl.className = "text-xs font-semibold text-sky-700";
+                }
+                const sep = url.indexOf("?") === -1 ? "?" : "&";
+                const res = await fetch(url + sep + "action=ping&_ts=" + Date.now(), {
+                    method: "GET",
+                    redirect: "follow"
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const text = await res.text();
+                let json = {};
+                try {
+                    json = JSON.parse(text);
+                } catch (parseErr) {
+                    throw new Error("Respons bukan JSON. Pastikan akses Web App diatur ke 'Anyone' (Siapa saja).");
+                }
+                if (json && json.ok) {
+                    if (statusEl) {
+                        statusEl.textContent = "Koneksi Apps Script berhasil! (" + (json.message || "Aktif") + ")";
+                        statusEl.className = "text-xs font-semibold text-emerald-700";
+                    }
+                } else {
+                    throw new Error((json && json.error) || "Apps Script mengembalikan status gagal.");
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = "Tes koneksi gagal: " + err.message;
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+            }
+        }
+        window.testAppsScriptConnection = testAppsScriptConnection;
+
+        async function applyRemoteMediaPayload(data) {
+            if (!data || typeof data !== "object") return;
+            if (typeof data.logo === "string" && data.logo) {
+                memoryAssetStore.logo = data.logo;
+                await idbSetItem(STORAGE_KEYS.LOGO, data.logo);
+            }
+            if (typeof data.heroPhoto === "string" && data.heroPhoto) {
+                memoryAssetStore.heroPhoto = data.heroPhoto;
+                await idbSetItem(STORAGE_KEYS.HERO_PHOTO, data.heroPhoto);
+            }
+            if (Array.isArray(data.slideImages) && data.slideImages.length) {
+                memoryAssetStore.slideImages = data.slideImages.slice();
+                await idbSetItem(STORAGE_KEYS.SLIDES, memoryAssetStore.slideImages);
+            }
+            if (Array.isArray(data.serviceImages) && data.serviceImages.length) {
+                memoryAssetStore.serviceImages = data.serviceImages.slice();
+                await idbSetItem(STORAGE_KEYS.SERVICES, memoryAssetStore.serviceImages);
+            }
+            if (Array.isArray(data.gallery)) {
+                memoryAssetStore.gallery = data.gallery.slice();
+                await idbSetItem(STORAGE_KEYS.GALLERY, memoryAssetStore.gallery);
+            }
+            renderAllSavedMedia();
+        }
+
+        async function pullMediaFromAppsScript(silent) {
+            const statusEl = document.getElementById("appsScriptSyncStatus");
+            const url = getAppsScriptUrl();
+            if (!url) {
+                if (!silent && statusEl) {
+                    statusEl.textContent = "Masukkan URL Web App Google Apps Script terlebih dahulu.";
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+                return false;
+            }
+            memoryAssetStore.appsScriptUrl = url;
+            await idbSetItem(STORAGE_KEYS.APPS_SCRIPT_URL, url);
+            try {
+                if (!silent && statusEl) {
+                    statusEl.textContent = "Memuat data media dari Google Apps Script...";
+                    statusEl.className = "text-xs font-semibold text-sky-700";
+                }
+                const sep = url.indexOf("?") === -1 ? "?" : "&";
+                const res = await fetch(url + sep + "action=getMedia&_ts=" + Date.now(), {
+                    method: "GET",
+                    redirect: "follow"
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const text = await res.text();
+                let json = {};
+                try {
+                    json = JSON.parse(text);
+                } catch (e) {
+                    throw new Error("Respons tidak valid. Pastikan 'Who has access' di Deploy diatur ke 'Anyone'.");
+                }
+                if (json && json.ok === false) {
+                    throw new Error(json.error || "Gagal membaca data dari Apps Script.");
+                }
+                const payload = (json && json.data && typeof json.data === "object") ? json.data : json;
+                await applyRemoteMediaPayload(payload);
+                if (!silent && statusEl) {
+                    statusEl.textContent = "Data media berhasil dimuat dari Google Apps Script.";
+                    statusEl.className = "text-xs font-semibold text-emerald-700";
+                }
+                return true;
+            } catch (err) {
+                if (!silent && statusEl) {
+                    statusEl.textContent = "Gagal memuat dari Apps Script: " + err.message;
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+                return false;
+            }
+        }
+        window.pullMediaFromAppsScript = pullMediaFromAppsScript;
+
+        async function pushMediaToAppsScript() {
+            if (!requireAdminAccess()) return false;
+            const statusEl = document.getElementById("appsScriptSyncStatus");
+            const url = getAppsScriptUrl();
+            if (!url) {
+                if (statusEl) {
+                    statusEl.textContent = "Masukkan URL Web App Google Apps Script terlebih dahulu.";
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+                return false;
+            }
+            memoryAssetStore.appsScriptUrl = url;
+            await idbSetItem(STORAGE_KEYS.APPS_SCRIPT_URL, url);
+            const payload = {
+                action: "saveMedia",
+                data: {
+                    logo: memoryAssetStore.logo || "",
+                    heroPhoto: memoryAssetStore.heroPhoto || "",
+                    slideImages: getSlideImages(),
+                    serviceImages: getServiceImages(),
+                    gallery: getGalleryItems()
+                }
+            };
+            const bodyString = JSON.stringify(payload);
+            try {
+                if (statusEl) {
+                    statusEl.textContent = "Mengirim data media (" + Math.round(bodyString.length / 1024) + " KB) ke Google Apps Script...";
+                    statusEl.className = "text-xs font-semibold text-amber-700";
+                }
+                const res = await fetch(url, {
+                    method: "POST",
+                    redirect: "follow",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: bodyString
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const text = await res.text();
+                let result = { ok: true };
+                try {
+                    result = JSON.parse(text);
+                } catch (e) {
+                    throw new Error("Apps Script mengembalikan halaman HTML (periksa izin akses 'Anyone').");
+                }
+                if (result && result.ok === false) {
+                    throw new Error(result.error || "Respons Apps Script gagal");
+                }
+                if (statusEl) {
+                    statusEl.textContent = "Berhasil disimpan ke Google Apps Script! Jangan lupa unduh/publish ulang index.html agar URL Apps Script ikut tertanam.";
+                    statusEl.className = "text-xs font-semibold text-emerald-700";
+                }
+                return true;
+            } catch (err) {
+                try {
+                    await fetch(url, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: bodyString
+                    });
+                    if (statusEl) {
+                        statusEl.textContent = "Permintaan terkirim ke Apps Script (mode kompatibilitas). Klik 'Muat dari Apps Script' untuk memastikan data sudah masuk.";
+                        statusEl.className = "text-xs font-semibold text-amber-700";
+                    }
+                    return true;
+                } catch (fallbackErr) {
+                    if (statusEl) {
+                        statusEl.textContent = "Gagal mengirim ke Apps Script: " + err.message;
+                        statusEl.className = "text-xs font-semibold text-rose-600";
+                    }
+                    return false;
+                }
+            }
+        }
+        window.pushMediaToAppsScript = pushMediaToAppsScript;
+
+        function buildStandaloneHtmlString() {
+            const cfg = getGithubConfig();
+            const payload = {
+                logo: memoryAssetStore.logo || "",
+                heroPhoto: memoryAssetStore.heroPhoto || "",
+                slideImages: getSlideImages(),
+                serviceImages: getServiceImages(),
+                gallery: getGalleryItems(),
+                appsScriptUrl: getAppsScriptUrl(),
+                github: {
+                    owner: cfg.owner,
+                    repo: cfg.repo,
+                    branch: cfg.branch,
+                    path: cfg.path,
+                    token: ""
+                }
+            };
+            const cloneDoc = document.documentElement.cloneNode(true);
+            const adminModal = cloneDoc.querySelector("#adminPortalModal");
+            if (adminModal) adminModal.classList.add("hidden");
+            const slideModal = cloneDoc.querySelector("#slidePresentationModal");
+            if (slideModal) slideModal.classList.add("hidden");
+            const toast = cloneDoc.querySelector("#storageStatusToast");
+            if (toast) toast.classList.add("hidden");
+            cloneDoc.querySelectorAll(".admin-only").forEach(function (el) {
+                el.classList.add("hidden");
+                el.classList.remove("inline-flex");
+            });
+
+            const serializedAssets = JSON.stringify(payload).replace(/<\/script>/gi, "<\\/script>");
+            const htmlOut = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+            return htmlOut.replace(
+                /const EMBEDDED_DEFAULT_ASSETS = \{[\s\S]*?\n        \};/,
+                "const EMBEDDED_DEFAULT_ASSETS = " + serializedAssets + ";"
+            );
+        }
+
+        function exportStandaloneHtml() {
+            if (!requireAdminAccess()) return;
+            const htmlStr = buildStandaloneHtmlString();
+            const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        async function publishHtmlToGitHub() {
+            if (!requireAdminAccess()) return;
+            const statusEl = document.getElementById("githubPublishStatus");
+            const cfg = getGithubConfig();
+            memoryAssetStore.github = Object.assign({}, cfg);
+            await idbSetItem(STORAGE_KEYS.GITHUB, memoryAssetStore.github);
+
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                if (statusEl) {
+                    statusEl.textContent = "Lengkapi Owner, Repo, dan GitHub Personal Access Token terlebih dahulu.";
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+                return;
+            }
+
+            if (statusEl) {
+                statusEl.textContent = "Sedang memublikasikan index.html ke GitHub...";
+                statusEl.className = "text-xs font-semibold text-amber-700";
+            }
+
+            try {
+                const filePath = (cfg.path || "index.html").replace(/^\/+/, "");
+                const apiUrl = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/" + filePath.split("/").map(encodeURIComponent).join("/");
+                const headers = {
+                    "Authorization": "Bearer " + cfg.token,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                };
+
+                let sha = "";
+                const getRes = await fetch(apiUrl + "?ref=" + encodeURIComponent(cfg.branch || "main"), { headers: headers });
+                if (getRes.ok) {
+                    const existingJson = await getRes.json();
+                    sha = existingJson.sha || "";
+                }
+
+                const contentBase64 = utf8ToBase64(buildStandaloneHtmlString());
+                const putBody = {
+                    message: "Update index.html & media assets via Portal Admin",
+                    content: contentBase64,
+                    branch: cfg.branch || "main"
+                };
+                if (sha) putBody.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers: headers,
+                    body: JSON.stringify(putBody)
+                });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json().catch(function () { return {}; });
+                    throw new Error(errJson.message || ("HTTP " + putRes.status));
+                }
+
+                if (statusEl) {
+                    statusEl.textContent = "Berhasil dipublikasikan ke " + cfg.owner + "/" + cfg.repo + " (" + filePath + "). Tunggu 1-2 menit untuk update GitHub Pages.";
+                    statusEl.className = "text-xs font-semibold text-emerald-700";
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = "Gagal publish ke GitHub: " + err.message;
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+            }
+        }
+
+        async function hydrateMediaFromStorage() {
+            const savedLogo = await idbGetItem(STORAGE_KEYS.LOGO);
+            const savedHero = await idbGetItem(STORAGE_KEYS.HERO_PHOTO);
+            const savedSlides = await idbGetItem(STORAGE_KEYS.SLIDES);
+            const savedServices = await idbGetItem(STORAGE_KEYS.SERVICES);
+            const savedGallery = await idbGetItem(STORAGE_KEYS.GALLERY);
+            const savedGithub = await idbGetItem(STORAGE_KEYS.GITHUB);
+            const savedScriptUrl = await idbGetItem(STORAGE_KEYS.APPS_SCRIPT_URL);
+
+            if (typeof savedLogo === "string" && savedLogo) memoryAssetStore.logo = savedLogo;
+            if (typeof savedHero === "string" && savedHero) memoryAssetStore.heroPhoto = savedHero;
+            if (Array.isArray(savedSlides) && savedSlides.length) memoryAssetStore.slideImages = savedSlides;
+            if (Array.isArray(savedServices) && savedServices.length) memoryAssetStore.serviceImages = savedServices;
+            if (Array.isArray(savedGallery) && savedGallery.length) memoryAssetStore.gallery = savedGallery;
+            if (typeof savedScriptUrl === "string" && savedScriptUrl) memoryAssetStore.appsScriptUrl = savedScriptUrl;
+            if (savedGithub && typeof savedGithub === "object") {
+                memoryAssetStore.github = Object.assign({}, memoryAssetStore.github, savedGithub);
+            }
+        }
+
+        function renderAllSavedMedia() {
+            renderLogo();
+            renderHeroPhoto();
+            renderIndexAndSOP();
+            renderServicesGrid();
+            renderGallery();
+            updateNarrationUI();
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+                e.preventDefault();
+                openPortalModal();
+            } else if (e.key === "Escape") {
+                closeSlideModal();
+                closePortalModal();
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            const yearEl = document.getElementById("footerYear");
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+            await hydrateMediaFromStorage();
+            renderAllSavedMedia();
+
+            if (memoryAssetStore.appsScriptUrl) {
+                await pullMediaFromAppsScript(true);
+            }
+
+            const hashStr = String(window.location.hash || "").toLowerCase();
+            const searchStr = String(window.location.search || "").toLowerCase();
+            if (hashStr.indexOf("admin") !== -1 || searchStr.indexOf("admin=1") !== -1) {
+                openPortalModal();
+            }
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        });
+    </script>
 </body>
 </html>
